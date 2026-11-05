@@ -252,3 +252,20 @@ TABLE.tf-run-table TH	{PADDING: 9px 14px; TEXT-ALIGN: left; FONT-SIZE: 11px; FON
 TABLE.tf-run-table TD	{PADDING: 8px 14px; COLOR: var(--run-text); BORDER-TOP: 1px solid var(--run-line); FONT-VARIANT-NUMERIC: tabular-nums}
 TABLE.tf-run-table TR:nth-child(2) TD	{BORDER-TOP: 0}
 :root	{--run-ok: #8fb98a}
+
+/* ---- Search page (search.php): search box, sortable results, magnet toast; colours from the --run-* variables ---- */
+FORM.tf-search-form	{DISPLAY: flex; FLEX-WRAP: wrap; ALIGN-ITEMS: center; GAP: 8px; PADDING: 12px 14px}
+FORM.tf-search-form INPUT[type=text]	{FLEX: 1 1 260px; MIN-WIDTH: 0; BOX-SIZING: border-box; PADDING: 5px 8px; FONT-SIZE: 14px}
+FORM.tf-search-form SELECT	{PADDING: 4px 6px}
+TABLE.tf-search-results TH, TABLE.tf-search-results TD	{PADDING: 6px 10px}
+TABLE.tf-search-results TH.tf-search-sortable	{CURSOR: pointer; WHITE-SPACE: nowrap; USER-SELECT: none}
+TABLE.tf-search-results TH.tf-search-sortable:hover	{COLOR: var(--run-text)}
+TABLE.tf-search-results TH.tf-search-up::after	{CONTENT: " \25B2"; FONT-SIZE: 9px}
+TABLE.tf-search-results TH.tf-search-down::after	{CONTENT: " \25BC"; FONT-SIZE: 9px}
+TD.tf-search-name	{OVERFLOW-WRAP: anywhere}
+TD.tf-search-size, TD.tf-search-source, TD.tf-search-actions	{WHITE-SPACE: nowrap}
+TD.tf-search-actions	{TEXT-ALIGN: right}
+TD.tf-search-actions INPUT	{MARGIN-LEFT: 6px}
+.tf-search-toast	{POSITION: fixed; LEFT: 50%; BOTTOM: 24px; TRANSFORM: translateX(-50%); MAX-WIDTH: 90vw; PADDING: 10px 18px; BORDER-RADIUS: 6px; BACKGROUND: var(--run-text); COLOR: var(--run-bg); FONT-SIZE: 13px; OPACITY: 0; TRANSITION: opacity .2s; POINTER-EVENTS: none; Z-INDEX: 100}
+.tf-search-toast-show	{OPACITY: 1}
+.tf-search-toast-error	{BACKGROUND: var(--run-error); COLOR: #ffffff}

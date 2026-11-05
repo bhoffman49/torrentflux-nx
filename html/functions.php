@@ -1254,6 +1254,7 @@ function DisplayTitleBar($pageTitleText, $showButtons=true)
 
         echo "<a href=\"index.php\" class=\"tf-nav\">Home</a>";
         echo "<a href=\"dir.php\" class=\"tf-nav\">Directory</a>";
+        echo "<a href=\"search.php\" class=\"tf-nav\">"._SEARCH."</a>";
         echo "<a href=\"history.php\" class=\"tf-nav\">History</a>";
         echo "<a href=\"profile.php\" class=\"tf-nav\">Profile</a>";
 
