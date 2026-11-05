@@ -84,7 +84,7 @@ INSERT INTO tf_settings VALUES ('minport', '49160');
 INSERT INTO tf_settings VALUES ('maxport', '49300');
 INSERT INTO tf_settings VALUES ('rerequest_interval', '1800');
 INSERT INTO tf_settings VALUES ('cmd_options', '');
-INSERT INTO tf_settings VALUES ('enable_search', '0');
+INSERT INTO tf_settings VALUES ('search_enabled', '1');
 INSERT INTO tf_settings VALUES ('enable_file_download', '1');
 INSERT INTO tf_settings VALUES ('enable_view_nfo', '1');
 INSERT INTO tf_settings VALUES ('package_type', 'zip');

@@ -34,18 +34,28 @@
 //   torrent   URL of the .torrent file, or ""
 //   details   URL of the source's page for this torrent, or ""
 //   id        the source's own id, passed back to magnet()
+//   source    (optional) name for the Source column when a plug-in has several feeds
 //
 // Only add plug-ins for sources you are allowed to use. TorrentFlux NX ships plug-ins for
-// official APIs only.
+// official APIs only. Admin > Search Settings turns plug-ins on and off.
 
 abstract class tfSearchEngine
 {
     public $name = "";      // shown in the Source column and Admin > Search Settings
     public $site = "";      // home page of the source
+    public $about = "";     // one line for Admin > Search Settings
     public $error = "";     // set when search() or magnet() fails
+    public $location = "";  // Location of the last redirect, when fetch() was told not to follow
+    public $errorBody = ""; // body of the last non-200 answer (some APIs explain the error there)
 
     // run a search; returns an array of result rows (see above), empty on failure with $error set
     abstract public function search($query, $limit = 50);
+
+    // false when the plug-in needs setting up first (it is then left out of the search page)
+    public function ready()
+    {
+        return true;
+    }
 
     // the magnet link for a row whose magnet was "", by its id; "" with $error set on failure
     public function magnet($id)
@@ -54,14 +64,22 @@ abstract class tfSearchEngine
         return "";
     }
 
-    // HTTP GET; returns the body, or false with $error set
-    protected function fetch($url, $headers = array(), $timeout = 20)
+    // HTTP GET; returns the body, or false with $error set. With $follow false a redirect also
+    // returns false, with its target in $location.
+    protected function fetch($url, $headers = array(), $timeout = 20, $follow = true)
     {
         global $cfg;
+        $this->location = "";
+        $this->errorBody = "";
+        if (!preg_match('#^https?://#i', $url))
+        {
+            $this->error = $this->name.": not a web address.";
+            return false;
+        }
         $version = isset($cfg["version"]) ? str_replace("NX ", "", $cfg["version"]) : "1";
         $agent = "TorrentFlux-NX/".$version." (+https://github.com/bhoffman49/torrentflux-nx)";
         $ctx = stream_context_create(array('http' => array(
-            'method' => 'GET', 'ignore_errors' => true, 'timeout' => $timeout, 'follow_location' => 1,
+            'method' => 'GET', 'ignore_errors' => true, 'timeout' => $timeout, 'follow_location' => $follow ? 1 : 0,
             'max_redirects' => 5, 'user_agent' => $agent,
             'header' => implode("\r\n", $headers))));
         $body = @file_get_contents($url, false, $ctx);
@@ -69,18 +87,97 @@ abstract class tfSearchEngine
         foreach ((isset($http_response_header) ? $http_response_header : array()) as $h)
         {
             if (preg_match('#^HTTP/\S+ (\d+)#', $h, $m)) $code = (int)$m[1];
+            if (!$follow && stripos($h, 'Location:') === 0) $this->location = trim(substr($h, 9));
+        }
+        if (!$follow && $code >= 300 && $code < 400 && $this->location != "")
+        {
+            $this->error = $this->name.": redirected.";
+            return false;
         }
         if ($body === false || $code == 0)
         {
-            $this->error = $this->name.": could not connect.";
+            $this->error = $this->name.": no answer (could not connect, or it took over ".$timeout." s).";
             return false;
         }
         if ($code != 200)
         {
+            $this->errorBody = is_string($body) ? substr($body, 0, 4096) : "";
             $this->error = $this->name.": the server answered HTTP ".$code.".";
             return false;
         }
         return $body;
+    }
+
+    // several HTTP GETs at once (curl), so one slow source doesn't hold up the others. Returns
+    // key => array(body or false, error, errorBody), in the same terms as fetch().
+    protected function fetchMany($urls, $timeout = 20)
+    {
+        global $cfg;
+        $out = array();
+        if (!function_exists("curl_multi_init"))
+        {
+            foreach ($urls as $key => $url)
+            {
+                $body = $this->fetch($url, array(), $timeout);
+                $out[$key] = array($body, $body === false ? $this->error : "", $this->errorBody);
+            }
+            return $out;
+        }
+        $version = isset($cfg["version"]) ? str_replace("NX ", "", $cfg["version"]) : "1";
+        $mh = curl_multi_init();
+        $handles = array();
+        foreach ($urls as $key => $url)
+        {
+            if (!preg_match('#^https?://#i', $url))
+            {
+                $out[$key] = array(false, $this->name.": not a web address.", "");
+                continue;
+            }
+            $ch = curl_init($url);
+            curl_setopt_array($ch, array(
+                CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => true, CURLOPT_MAXREDIRS => 5,
+                CURLOPT_PROTOCOLS => CURLPROTO_HTTP | CURLPROTO_HTTPS, CURLOPT_REDIR_PROTOCOLS => CURLPROTO_HTTP | CURLPROTO_HTTPS,
+                CURLOPT_CONNECTTIMEOUT => 10, CURLOPT_TIMEOUT => $timeout,
+                CURLOPT_USERAGENT => "TorrentFlux-NX/".$version." (+https://github.com/bhoffman49/torrentflux-nx)"));
+            curl_multi_add_handle($mh, $ch);
+            $handles[$key] = $ch;
+        }
+        do
+        {
+            $status = curl_multi_exec($mh, $running);
+            if ($running) curl_multi_select($mh, 1.0);
+        } while ($running && $status == CURLM_OK);
+
+        $results = array();
+        while ($info = curl_multi_info_read($mh))
+        {
+            $results[spl_object_id($info["handle"])] = $info["result"];
+        }
+        foreach ($handles as $key => $ch)
+        {
+            $result = isset($results[spl_object_id($ch)]) ? $results[spl_object_id($ch)] : CURLE_OK;
+            $code = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+            $body = curl_multi_getcontent($ch);
+            if ($result == CURLE_OPERATION_TIMEDOUT)
+            {
+                $out[$key] = array(false, $this->name.": no answer within ".$timeout." s.", "");
+            }
+            elseif ($result != CURLE_OK || $code == 0)
+            {
+                $out[$key] = array(false, $this->name.": could not connect.", "");
+            }
+            elseif ($code != 200)
+            {
+                $out[$key] = array(false, $this->name.": the server answered HTTP ".$code.".", substr((string)$body, 0, 4096));
+            }
+            else
+            {
+                $out[$key] = array((string)$body, "", "");
+            }
+            curl_multi_remove_handle($mh, $ch);
+        }
+        curl_multi_close($mh);
+        return $out;
     }
 }
 
@@ -176,9 +273,19 @@ function tfBencodeEnd($data, $pos, $depth = 0)
     return -1;
 }
 
-// the installed plug-ins, as name => object (file InternetArchiveEngine.php => "InternetArchive")
-function tfSearchEngines()
+// is search turned on in Admin > Search Settings (on when the setting doesn't exist yet)
+function tfSearchEnabled()
 {
+    global $cfg;
+    return !isset($cfg["search_enabled"]) || $cfg["search_enabled"] != "0";
+}
+
+// the plug-ins the search page uses: installed, turned on and set up. With $all, every installed
+// plug-in (for Admin > Search Settings). As name => object (InternetArchiveEngine.php => "InternetArchive").
+function tfSearchEngines($all = false)
+{
+    global $cfg;
+    $off = explode(",", isset($cfg["search_engines_off"]) ? $cfg["search_engines_off"] : "");
     $engines = array();
     foreach (glob(dirname(__FILE__)."/*Engine.php") as $file)
     {
@@ -188,7 +295,8 @@ function tfSearchEngines()
         $class = $id."Engine";
         if (class_exists($class) && is_subclass_of($class, "tfSearchEngine"))
         {
-            $engines[$id] = new $class();
+            $engine = new $class();
+            if ($all || (!in_array($id, $off) && $engine->ready())) $engines[$id] = $engine;
         }
     }
     ksort($engines);

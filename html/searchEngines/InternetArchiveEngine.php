@@ -32,6 +32,7 @@ class InternetArchiveEngine extends tfSearchEngine
 {
     public $name = "Internet Archive";
     public $site = "https://archive.org/";
+    public $about = "Public domain and openly licensed films, music, software and books. No setup needed.";
 
     public function search($query, $limit = 50)
     {

@@ -314,6 +314,7 @@ function displayMenu()
     echo "<a href=\"admin.php\"><font class=\"adminlink\">"._ADMIN_MENU."</font></a> | ";
     echo "<a href=\"admin.php?op=configSettings\"><font class=\"adminlink\">"._SETTINGS_MENU."</font></a> | ";
     echo "<a href=\"admin.php?op=queueSettings\"><font class=\"adminlink\">"._QMANAGER_MENU."</font></a> | ";
+    echo "<a href=\"admin.php?op=searchSettings\"><font class=\"adminlink\">search</font></a> | ";
     echo "<a href=\"admin.php?op=showUserActivity\"><font class=\"adminlink\">"._ACTIVITY_MENU."</font></a> | ";
     echo "<a href=\"admin.php?op=editLinks\"><font class=\"adminlink\">"._LINKS_MENU."</font></a> | ";
     echo "<a href=\"admin.php?op=editRSS\"><font class=\"adminlink\">rss</font></a> | ";
@@ -1761,7 +1762,7 @@ function queueSettings()
     include_once("AliasFile.php");
     include_once("RunningTorrent.php");
 
-    DisplayHead("Administration - Search Settings");
+    DisplayHead("Administration - Queue Settings");
 
     // Admin Menu
     displayMenu();
@@ -2041,6 +2042,142 @@ function queueSettings()
 
 
 //****************************************************************************
+// searchSettings -- turn the Search page and its plug-ins on and off, and set the Torznab feeds.
+// Settings: search_enabled (missing = on), search_engines_off (comma list of plug-in ids),
+// torznab_feeds (one "Name | URL | API key" per line). &test=1 tries every Torznab feed.
+//****************************************************************************
+function searchSettings()
+{
+    global $cfg;
+    require_once("searchEngines/SearchEngineBase.php");
+    $engines = tfSearchEngines(true);
+    $off = explode(",", isset($cfg["search_engines_off"]) ? $cfg["search_engines_off"] : "");
+
+    DisplayHead("Administration - Search Settings");
+
+    // Admin Menu
+    displayMenu();
+
+    echo "<div align=\"center\">";
+    echo "<table width=\"100%\" border=1 bordercolor=\"".$cfg["table_admin_border"]."\" cellpadding=\"2\" cellspacing=\"0\" bgcolor=\"".$cfg["table_data_bg"]."\">";
+    echo "<tr><td bgcolor=\"".$cfg["table_header_bg"]."\" background=\"themes/".$cfg["theme"]."/images/bar.gif\">";
+    echo "<img src=\"".ThemeImages()."properties.png\" width=18 height=13 border=0>&nbsp;&nbsp;<font class=\"title\">Search Settings</font>";
+    echo "</td></tr><tr><td align=\"center\">";
+
+    if (getRequestVar('saved') != "")
+    {
+        echo "<p class=\"tf-success\">Search settings saved.</p>";
+    }
+
+    // Test: every Torznab feed, one line each
+    if (getRequestVar('test') != "" && isset($engines["Torznab"]))
+    {
+        echo "<table cellpadding=\"5\" cellspacing=\"0\" border=\"0\" width=\"100%\">";
+        foreach ($engines["Torznab"]->feeds as $feed)
+        {
+            $result = $engines["Torznab"]->test($feed);
+            echo "<tr><td align=\"left\" width=\"350\"><strong>".htmlentities($feed[0])."</strong></td><td align=\"left\">"
+                .($result == "" ? "<b class=\"tf-success\">Working</b>" : "<b class=\"tf-error\">".htmlentities($result)."</b>")."</td></tr>";
+        }
+        if (count($engines["Torznab"]->feeds) == 0)
+        {
+            echo "<tr><td align=\"left\">There are no Torznab feeds to test.</td></tr>";
+        }
+        echo "</table><hr>";
+    }
+?>
+    <div align="center">
+
+        <table cellpadding="5" cellspacing="0" border="0" width="100%">
+        <form name="theForm" action="admin.php?op=updateSearchSettings" method="post">
+        <tr>
+            <td align="left" width="350" valign="top"><strong>Enable Search</strong><br>
+            Show Search in the menu for all users:
+            </td>
+            <td valign="top">
+                <select name="search_enabled">
+                        <option value="1">true</option>
+                        <option value="0" <?php echo tfSearchEnabled() ? "" : "selected" ?>>false</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td align="left" width="350" valign="top"><strong>Sources</strong><br>
+            The search plug-ins in searchEngines/. Untick a source to leave it out of searches:
+            </td>
+            <td valign="top" align="left">
+<?php
+    foreach ($engines as $id => $engine)
+    {
+        echo "                <label><input type=\"checkbox\" name=\"search_on[]\" value=\"".htmlentities($id, ENT_QUOTES)."\"".(in_array($id, $off) ? "" : " checked")."> <strong>".htmlentities($engine->name)."</strong></label>";
+        echo $engine->ready() ? "" : " <span class=\"tf-error\">(not set up yet)</span>";
+        echo "<br><span class=\"tiny\">".htmlentities($engine->about)."</span><br><br>\n";
+    }
+?>
+            </td>
+        </tr>
+<?php
+    if (isset($engines["Torznab"]))
+    {
+?>
+        <tr>
+            <td align="left" width="350" valign="top"><strong>Torznab Feeds</strong><br>
+            Your Prowlarr or Jackett, one feed per line:<br>
+            <tt>Name | feed URL | API key</tt><br><br>
+            Prowlarr: each indexer's URL, e.g. <tt>http://192.168.1.10:9696/1/</tt><br>
+            Jackett: the "all" feed, <tt>http://192.168.1.10:9117/api/v2.0/indexers/all/results/torznab/</tt><br><br>
+            The TorrentFlux server fetches these, so use an address it can reach (in Docker, 127.0.0.1 is the container itself).
+            </td>
+            <td valign="top">
+                <textarea name="torznab_feeds" rows="5" cols="60" wrap="off" spellcheck="false"><?php echo htmlentities(isset($cfg["torznab_feeds"]) ? $cfg["torznab_feeds"] : "") ?></textarea>
+                <br><a href="admin.php?op=searchSettings&amp;test=1">Test the saved feeds</a>
+            </td>
+        </tr>
+<?php
+    }
+?>
+        </table>
+        <br>
+        <input type="Submit" value="Update Settings">
+        </form>
+    </div>
+    <br>
+<?php
+    echo "</td></tr>";
+    echo "</table></div>";
+
+    DisplayFoot();
+}
+
+//****************************************************************************
+// updateSearchSettings -- save the Search Settings form (only its own keys)
+//****************************************************************************
+function updateSearchSettings()
+{
+    global $cfg;
+    require_once("searchEngines/SearchEngineBase.php");
+
+    $on = (isset($_POST["search_on"]) && is_array($_POST["search_on"])) ? $_POST["search_on"] : array();
+    $off = array();
+    foreach (array_keys(tfSearchEngines(true)) as $id)
+    {
+        if (!in_array($id, $on, true)) $off[] = $id;
+    }
+    $settings = array(
+        "search_enabled" => (isset($_POST["search_enabled"]) && $_POST["search_enabled"] == "0") ? "0" : "1",
+        "search_engines_off" => implode(",", $off));
+    if (isset($_POST["torznab_feeds"]) && is_string($_POST["torznab_feeds"]))
+    {
+        $settings["torznab_feeds"] = substr(trim(str_replace("\r\n", "\n", $_POST["torznab_feeds"])), 0, 4000);
+    }
+    saveSettings($settings);
+    AuditAction($cfg["constants"]["admin"], " Updating Search Settings");
+    header("Location: admin.php?op=searchSettings&saved=1");
+    exit();
+}
+
+
+//****************************************************************************
 // clearHistory -- delete activity log and/or upload history entries (Admin > Activity > Clear History).
 // Keeps what TorrentFlux still needs: the upload record of every torrent still in the list (that is how it
 // knows each torrent's owner), recent HIT entries (who is online) and the last 15 minutes of failed logins
@@ -2235,6 +2372,14 @@ switch ($op)
 
     case "queueSettings":
         queueSettings();
+    break;
+
+    case "searchSettings":
+        searchSettings();
+    break;
+
+    case "updateSearchSettings":
+        updateSearchSettings();
     break;
 
 }

@@ -31,6 +31,13 @@ include_once("config.php");
 include_once("functions.php");
 require_once("searchEngines/SearchEngineBase.php");
 
+// turned off in Admin > Search Settings
+if (!tfSearchEnabled())
+{
+    header("Location: index.php");
+    exit();
+}
+
 $engines = tfSearchEngines();
 
 // magnet lookup for the Copy Magnet button
@@ -91,11 +98,11 @@ DisplayHead(_SEARCH);
         <div class="tf-run-kicker">Torrents</div>
         <h1><?php echo _SEARCH ?></h1>
         <div class="tf-run-status"><?php
-    if ($query == "")
+    if ($query == "" && count($engines) > 0)
     {
         echo "Search ".htmlentities(implode(", ", array_map(function ($e) { return $e->name; }, $engines)));
     }
-    else
+    elseif ($query != "")
     {
         echo count($rows)." result".(count($rows) == 1 ? "" : "s")." for &ldquo;".htmlentities($query)."&rdquo; in ".number_format($took, 1)." s";
     }
@@ -117,6 +124,12 @@ DisplayHead(_SEARCH);
     </form>
 
 <?php
+    if (count($engines) == 0)
+    {
+        echo "    <div class=\"tf-run-notice\">No search sources are turned on."
+            .(IsAdmin() ? " Turn them on in <a href=\"admin.php?op=searchSettings\">Admin &gt; Search Settings</a>." : " Ask your administrator.")."</div>\n";
+    }
+
     foreach ($errors as $e)
     {
         echo "    <div class=\"tf-run-notice tf-run-notice-error\">".htmlentities($e)."</div>\n";
@@ -140,7 +153,8 @@ DisplayHead(_SEARCH);
                 .($r['details'] != "" ? "<a href=\"".htmlentities($r['details'], ENT_QUOTES)."\" target=\"_blank\" rel=\"noopener noreferrer\">".$name."</a>" : $name)."</td>";
             echo "<td class=\"tf-search-size\" data-sort=\"".(float)$r['size']."\">".($r['size'] > 0 ? formatBytesToKBMGGB($r['size']) : "&ndash;")."</td>";
             echo searchPeers($r['seeds']).searchPeers($r['leechers']);
-            echo "<td class=\"tf-search-source\" data-sort=\"".htmlentities($engine->name, ENT_QUOTES)."\">".htmlentities($engine->name)."</td>";
+            $sourceName = (isset($r['source']) && $r['source'] != "") ? $r['source'] : $engine->name;
+            echo "<td class=\"tf-search-source\" data-sort=\"".htmlentities($sourceName, ENT_QUOTES)."\">".htmlentities($sourceName)."</td>";
             echo "<td class=\"tf-search-actions\"><input type=\"button\" class=\"tf-run-secondary\" value=\"Copy Magnet\" onclick=\"searchCopy(this)\">"
                 ."<input type=\"button\" value=\"Add\" onclick=\"searchAdd(this)\"></td>";
             echo "</tr>\n";
