@@ -4,7 +4,7 @@ A theme is one folder under `html/themes/`. Everything the site shows — colour
 icons, images — comes from the active theme's folder, so a new theme never needs a PHP change.
 Drop a folder in, and it appears in **Profile → Theme** and **Admin → Settings → Default Theme**.
 
-Six themes ship with this build:
+Seven themes ship with this build:
 
 | Theme | Look | Icon style |
 |---|---|---|
@@ -12,6 +12,7 @@ Six themes ship with this build:
 | `mint` | dark slate, bright blue | rounded |
 | `network` | light grey console, white tables, teal | outlined, network glyphs |
 | `sage` | mid-2000s sage greens, Verdana | rounded, muted |
+| `tabby` | late-1990s desktop: blue desktop, grey bevelled windows, yellow title tabs | Haiku icons (MIT), 3D |
 | `walnut` | warm charcoal, bronze | outlined, bronze |
 | `workshop` | safety orange, charcoal | rounded, tool glyphs |
 
