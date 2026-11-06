@@ -7,6 +7,31 @@ TorrentFlux NX is a modern rebuild of **TorrentFlux 2.4** (2008, by Qrome and co
 It is not related to the TorrentFlux-b4rt or TorrentFlux-NG forks.
 The original 2.x history is kept in [CHANGELOG-2.4.txt](CHANGELOG-2.4.txt).
 
+## [1.1.0] — 2026-11-06
+
+### Added
+- **Torrent search.** Search sits in the top menu, between Directory and History. It searches every source at once
+  and lists the results in one table that you can sort by name, size, seeds, leechers or source. **Copy Magnet** puts
+  the magnet link on the clipboard, **Add** puts the torrent in your list, and the name links to the source's page.
+  See [docs/SEARCH.md](docs/SEARCH.md).
+- **Search sources are plug-ins** in `html/searchEngines/`, all returning the same result format. Two are included:
+  - **Internet Archive:** public domain and openly licensed films, music, software and books, through the
+    official search API. No setup needed.
+  - **Torznab:** your own Prowlarr or Jackett. Feeds are searched in parallel, a slow feed is skipped after
+    30 seconds, and the API key stays on the server.
+- **Admin > search:** turn Search on or off, turn each source on or off, and enter and test the Torznab feeds.
+- **tabby theme:** a late-1990s desktop with a blue desktop, grey bevelled windows, yellow title tabs and the
+  Haiku project's icons (MIT license, see NOTICE).
+
+### Fixed
+- The Drive Space, Server Stats and All icons on the main page were smaller than the other icons in their row.
+- The Queue Settings page was titled "Search Settings".
+
+### Upgrading from 1.0.0
+- No database change is needed. Search is on after the upgrade, with the Internet Archive as its only source,
+  until you change it under Admin > search.
+- Replace the code as described in the README's **Upgrading** section. `state/` and `data/` are kept.
+
 ## [1.0.0] — 2026-10-28
 
 Everything below is new or changed compared with TorrentFlux 2.4.

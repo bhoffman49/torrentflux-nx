@@ -18,6 +18,8 @@ TorrentFlux 2.4 for PHP 8, SQLite and Transmission.
 ## What it does
 
 - Add torrents by upload, URL or **magnet link**; start, stop, queue and delete them from the browser.
+- **Search** for torrents from inside TorrentFlux: the Internet Archive out of the box, plus your own Prowlarr or
+  Jackett through Torznab. Sort the results, copy a magnet link or add a torrent in one click ([docs/SEARCH.md](docs/SEARCH.md)).
 - **Live torrent list** with progress, speeds and ratios, updating every few seconds.
 - Pick which files to download, set speed limits, seed ratio and what happens when finished.
 - **Make Torrent** from any file or folder (public or private, with backup trackers), and seed it straight away.
@@ -25,7 +27,7 @@ TorrentFlux 2.4 for PHP 8, SQLite and Transmission.
   delete, and **upload files** in chunks with a progress bar.
 - **Multi-user**: each user has their own folder; admins manage users, settings, links, RSS feeds and the activity log.
 - **Server Stats** page (uptime, load, memory, disk, Transmission totals) and Admin > Backup of the database.
-- **Six themes** (sage, mint, workshop, walnut, clay, network), picked per user, and easy to add your own ([docs/THEMES.md](docs/THEMES.md)).
+- **Seven themes** (sage, mint, workshop, walnut, clay, network, tabby), picked per user, and easy to add your own ([docs/THEMES.md](docs/THEMES.md)).
 - Works on phones and tablets.
 
 See [CHANGELOG.md](CHANGELOG.md) for everything that is new compared with TorrentFlux 2.4.
@@ -37,6 +39,9 @@ See [CHANGELOG.md](CHANGELOG.md) for everything that is new compared with Torren
 | ![sage](docs/screenshots/sage-main.png) | ![clay](docs/screenshots/clay-main.png) | ![walnut](docs/screenshots/walnut-main.png) |
 | **workshop** | **network** | **mint** |
 | ![workshop](docs/screenshots/workshop-main.png) | ![network](docs/screenshots/network-main.png) | ![mint](docs/screenshots/mint-main.png) |
+
+New in 1.1.0: **tabby**, a late-1990s desktop look (blue desktop, grey bevelled windows, yellow title tabs) with
+the Haiku project's icons.
 
 The directory browser, with the chunked uploader (clay theme):
 
@@ -57,11 +62,11 @@ server, creates the database and your admin account, then locks itself.
 
 ### Option 1 - Docker (easiest)
 
-Download **torrentflux-nx-1.0.0-server.tar.gz**, then:
+Download **torrentflux-nx-1.1.0-server.tar.gz**, then:
 
 ```bash
-tar xzf torrentflux-nx-1.0.0-server.tar.gz
-cd torrentflux-nx-1.0.0
+tar xzf torrentflux-nx-1.1.0-server.tar.gz
+cd torrentflux-nx-1.1.0
 docker compose up -d --build
 ```
 
@@ -83,7 +88,7 @@ Then open `installer.php` there. Options: `--dir`, `--url-path`, `--listen 127.0
 
 ### Option 3 - Just the PHP files
 
-Download **torrentflux-nx-1.0.0.zip** if you already run a web server with PHP and Transmission:
+Download **torrentflux-nx-1.1.0.zip** if you already run a web server with PHP and Transmission:
 
 1. Unzip it somewhere, for example `/srv/torrentflux-nx`.
 2. Point your web server (or an alias) at the **`html/`** folder only. `state/` and `data/` must not be served.
@@ -121,6 +126,10 @@ location /torrentflux-nx/ {
 - **Docker:** replace the files with the new release, then `docker compose up -d --build`. `state/` and `data/` are kept.
 - **install.sh:** run the new release's `install.sh` again; it keeps `state/` and `data/` and leaves the old code in `html.previous/`.
 - **Manual:** replace `html/` and `sql/`, keep `state/` and `data/`, and remove the new `installer.php`.
+
+Back up `state/` first. Changes you made inside `html/` (for example to a theme's `style.css`) are replaced; keep
+your own theme in its own folder. **From 1.0.0 to 1.1.0** no database change is needed: Search is on after the
+upgrade, with the Internet Archive as its source. Turn it off or set up Torznab under Admin > search.
 
 ## Folder layout
 

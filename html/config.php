@@ -48,7 +48,7 @@ elseif (PHP_SAPI != "cli" && basename($_SERVER["SCRIPT_NAME"]) != "installer.php
 }
 
 $cfg["pagetitle"] = "TorrentFlux NX";
-$cfg["version"] = "NX 1.0.0";
+$cfg["version"] = "NX 1.1.0";
 $cfg["project_url"] = "https://github.com/bhoffman49/torrentflux-nx";
 $cfg["file_types_array"] = array("torrent");
 $cfg["user"] = "";
