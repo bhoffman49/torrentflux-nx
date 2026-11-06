@@ -43,6 +43,12 @@ See [CHANGELOG.md](CHANGELOG.md) for everything that is new compared with Torren
 New in 1.1.0: **tabby**, a late-1990s desktop look (blue desktop, grey bevelled windows, yellow title tabs) with
 the Haiku project's icons.
 
+![tabby theme - main page](docs/screenshots/tabby-main.png)
+
+Torrent search, here in the tabby theme:
+
+![Search page - tabby theme](docs/screenshots/tabby-search.png)
+
 The directory browser, with the chunked uploader (clay theme):
 
 ![Directory list - clay theme](docs/screenshots/clay-directory.png)
