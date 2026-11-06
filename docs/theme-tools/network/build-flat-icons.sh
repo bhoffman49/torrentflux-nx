@@ -21,9 +21,9 @@ user.png           24x24 person               $TEXT
 user_offline.gif   48x48 person               $OFF
 user_offline.png   24x24 person               $OFF
 user_group.gif     48x48 group                $TEXT
-all.gif            16x16 lan                  $BLUE
-who.gif            16x16 dns                  $BLUE
-hdd.gif            16x16 storage              $TEXT
+all.gif            48x48 lan                  $BLUE
+who.gif            48x48 dns                  $BLUE
+hdd.gif            48x48 storage              $TEXT
 make.gif           48x48 router               $BLUE
 make.png           24x24 router               $BLUE
 properties.png     48x48 tune                 $TEXT

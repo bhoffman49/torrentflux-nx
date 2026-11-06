@@ -21,9 +21,9 @@ user.png           24x24 engineering               $TEXT
 user_offline.gif   48x48 engineering          $OFF
 user_offline.png   24x24 engineering          $OFF
 user_group.gif     48x48 group                $TEXT
-all.gif            16x16 handyman               $BLUE
-who.gif            16x16 construction          $BLUE
-hdd.gif            16x16 inventory_2              $TEXT
+all.gif            48x48 handyman               $BLUE
+who.gif            48x48 construction          $BLUE
+hdd.gif            48x48 inventory_2              $TEXT
 make.gif           48x48 construction             $BLUE
 make.png           24x24 construction             $BLUE
 properties.png     48x48 straighten           $TEXT

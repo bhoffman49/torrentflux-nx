@@ -20,9 +20,9 @@ user.png           24x24 person               $TEXT
 user_offline.gif   48x48 person_outline       $OFF
 user_offline.png   24x24 person_outline       $OFF
 user_group.gif     48x48 group                $TEXT
-all.gif            16x16 public               $BLUE
-who.gif            16x16 query_stats          $BLUE
-hdd.gif            16x16 storage              $TEXT
+all.gif            48x48 public               $BLUE
+who.gif            48x48 query_stats          $BLUE
+hdd.gif            48x48 storage              $TEXT
 make.gif           48x48 note_add             $BLUE
 make.png           24x24 note_add             $BLUE
 properties.png     48x48 description          $TEXT

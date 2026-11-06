@@ -20,9 +20,9 @@ user.png           24x24 smart_toy               $TEXT
 user_offline.gif   48x48 smart_toy       $OFF
 user_offline.png   24x24 smart_toy       $OFF
 user_group.gif     48x48 hub                $TEXT
-all.gif            16x16 hub               $BLUE
-who.gif            16x16 insights          $BLUE
-hdd.gif            16x16 memory              $TEXT
+all.gif            48x48 hub               $BLUE
+who.gif            48x48 insights          $BLUE
+hdd.gif            48x48 memory              $TEXT
 make.gif           48x48 auto_awesome             $BLUE
 make.png           24x24 auto_awesome             $BLUE
 properties.png     48x48 data_object          $TEXT
