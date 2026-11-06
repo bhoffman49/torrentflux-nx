@@ -62,11 +62,11 @@ server, creates the database and your admin account, then locks itself.
 
 ### Option 1 - Docker (easiest)
 
-Download **torrentflux-nx-1.1.0-server.tar.gz**, then:
+Download **torrentflux-nx-1.1.1-server.tar.gz**, then:
 
 ```bash
-tar xzf torrentflux-nx-1.1.0-server.tar.gz
-cd torrentflux-nx-1.1.0
+tar xzf torrentflux-nx-1.1.1-server.tar.gz
+cd torrentflux-nx-1.1.1
 docker compose up -d --build
 ```
 
@@ -88,7 +88,7 @@ Then open `installer.php` there. Options: `--dir`, `--url-path`, `--listen 127.0
 
 ### Option 3 - Just the PHP files
 
-Download **torrentflux-nx-1.1.0.zip** if you already run a web server with PHP and Transmission:
+Download **torrentflux-nx-1.1.1.zip** if you already run a web server with PHP and Transmission:
 
 1. Unzip it somewhere, for example `/srv/torrentflux-nx`.
 2. Point your web server (or an alias) at the **`html/`** folder only. `state/` and `data/` must not be served.

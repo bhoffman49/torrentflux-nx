@@ -7,6 +7,12 @@ TorrentFlux NX is a modern rebuild of **TorrentFlux 2.4** (2008, by Qrome and co
 It is not related to the TorrentFlux-b4rt or TorrentFlux-NG forks.
 The original 2.x history is kept in [CHANGELOG-2.4.txt](CHANGELOG-2.4.txt).
 
+## [1.1.1] — 2026-11-06
+
+### Fixed
+- tabby theme: the Drive Space, Server Stats and All icons on the main page looked blurry. They are now drawn
+  at 48px like the theme's other icons.
+
 ## [1.1.0] — 2026-11-06
 
 ### Added

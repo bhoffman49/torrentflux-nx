@@ -55,9 +55,9 @@ done <<'MAP'
 user.gif            48 48 File_Person_smaller
 user.png            24 24 File_Person_smaller
 user_group.gif      48 48 App_People
-all.gif             16 16 Misc_LAN
-who.gif             16 16 App_Pulse
-hdd.gif             16 16 Device_Harddisk
+all.gif             48 48 Misc_LAN
+who.gif             48 48 App_Pulse
+hdd.gif             48 48 Device_Harddisk
 make.gif            48 48 Misc_Magic_Wand
 make.png            24 24 Misc_Magic_Wand
 properties.png      48 48 App_TextSearch
