@@ -13,7 +13,7 @@ The original 2.x history is kept in [CHANGELOG-2.4.txt](CHANGELOG-2.4.txt).
 - **Phone layout.** Every page fits a phone screen. One shared stylesheet (`phone.css`) turns the torrent list,
   Directory, History, Messages and Search results into cards, folds the top menu behind a Menu button and stacks
   the two-column pages. Wide admin tables swipe sideways. Desktop is unchanged, and every theme keeps its colours.
-- **battery theme**: neutral charcoal with one teal accent, title-case headings in Source Sans 3, teal line icons.
+- **battery theme**: neutral charcoal with one teal accent, title-case headings, Inter Tight (Thin 100 body text), teal line icons.
   It is built from walnut by `docs/theme-tools/battery/build-from-walnut.py`.
 
 ### Removed

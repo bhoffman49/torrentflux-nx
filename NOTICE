@@ -62,5 +62,5 @@ Haiku icons (html/themes/tabby/images/) - the tabby theme's icons
   that script. The Haiku logo and leaf (trademarks of Haiku, Inc.) are not used.
 
 Fonts (not bundled) - the battery, clay, network, walnut and workshop themes load
-  Barlow, Barlow Condensed, Inter, Manrope, Newsreader, Outfit and Source Sans 3
+  Barlow, Barlow Condensed, Inter, Inter Tight, Manrope, Newsreader and Outfit
   from Google Fonts at page view. All are under the SIL Open Font License 1.1.

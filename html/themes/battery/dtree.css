@@ -6,10 +6,10 @@
 /* battery theme colours (torrent details file tree) */
 
 .dtree {
-	font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+	font-family: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
 	font-size: 13px;
-	font-weight: 300;
-	color: #8e8e8e;
+	font-weight: 100;
+	color: #bdbdb9;
 	white-space: nowrap;
 }
 .dtree img {

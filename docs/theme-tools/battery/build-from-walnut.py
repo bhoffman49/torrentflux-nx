@@ -3,7 +3,7 @@
 
 battery = walnut's layout and Material icons, recoloured: neutral charcoal panels and one
 teal accent (a dark "admin dashboard" look) instead of warm charcoal and bronze, plus
-Source Sans 3 and title-case headings instead of Outfit and spaced capitals.
+Inter Tight (Thin 100 body text) and title-case headings instead of Outfit and spaced capitals.
 
 Every walnut icon is a single flat colour with an alpha channel (see the walnut
 build-*.sh scripts), so swapping the colour and keeping the alpha is exact.
@@ -103,10 +103,10 @@ def _save_gif(rgba, path):
     p.save(path, "GIF", transparency=255)
 
 HEADER = """/* TorrentFlux "battery" theme - neutral charcoal panels with one teal accent, title-case
-   headings in Source Sans 3 and teal line icons (dark admin-dashboard look).
+   headings, Inter Tight (Thin 100 body text) and teal line icons (dark admin-dashboard look).
    Built from walnut by docs/theme-tools/battery/build-from-walnut.py - change the script, not this file. */
 /* palette: page #242424  panel #2e2e2e  panel-alt #333333  head #292929  line #3c3c3c  input-line #4a4a4a
-            text #e6e6e6  soft #cfcfcf  muted #8e8e8e
+            text #e6e6e6  soft #cfcfcf  muted text #bdbdb9 (dim icons stay grey)
             teal #3cc4c0  teal-light #6fd8d4  teal-dark #2a9a97
             green #6cc08b  red #d96b6b  amber #e0b860 */
 """
@@ -114,8 +114,8 @@ HEADER = """/* TorrentFlux "battery" theme - neutral charcoal panels with one te
 # (pattern, replacement) on style.css after the colour swap: font and heading style
 STYLE = [
     (r"\A/\* TorrentFlux \"battery\".*?amber #e0b860 \*/\n", HEADER),
-    (r"family=Outfit:wght@200;300;400;600", "family=Source+Sans+3:wght@300;400;600"),
-    (r"Outfit", '"Source Sans 3"'),
+    (r"family=Outfit:wght@200;300;400;600", "family=Inter+Tight:wght@100;300;400;600"),
+    (r"Outfit", '"Inter Tight"'),
     # page, panel and box titles: title case, no wide spacing (walnut: spaced capitals)
     (r"(\.titleblack\t\{[^}]*?)TEXT-TRANSFORM: uppercase; LETTER-SPACING: [0-9.]+px", r"\1LETTER-SPACING: .3px"),
     (r"(\.title\t\t\{[^}]*?)FONT-WEIGHT: 300;([^}]*?)FONT-SIZE: 15px; TEXT-TRANSFORM: uppercase; LETTER-SPACING: 2.5px", r"\1FONT-WEIGHT: 400;\2FONT-SIZE: 16px; LETTER-SPACING: .2px"),
@@ -131,14 +131,33 @@ STYLE = [
     (r"(INPUT, TEXTAREA, SELECT\t\{[^}]*?)BORDER-RADIUS: 4px", r"\1BORDER-RADIUS: 3px"),
     # menu links: normal case
     (r"(A\.tf-nav, A\.tf-nav:link, A\.tf-nav:visited\t\{[^}]*?)TEXT-TRANSFORM: uppercase; LETTER-SPACING: 1px", r"\1LETTER-SPACING: .2px"),
+    # (these run last: the rules above still match walnut's weights)
+    # body and small text: Inter Tight Thin 100 (walnut: 300); headings and buttons keep 400/600
+    (r"FONT-WEIGHT: 300", "FONT-WEIGHT: 100"),
+    (r"font-weight: 300", "font-weight: 100"),
+    # muted text a little lighter than the dim icons (user's choice, 2026-12-16)
+    (r"#8e8e8e", "#bdbdb9"),
 ]
+
+# buttons and progress bars: a calmer teal than the links and icons (user's choice, 2026-12-16).
+# Dark text on it: #1c1c1c on #508f86 is 4.6:1.
+BUTTON_BAR = """
+/* ---- buttons and progress bars: calmer teal #508f86 (links and icons keep #3cc4c0) ---- */
+INPUT[type=submit], INPUT[type=button], BUTTON	{BACKGROUND-COLOR: #508f86; COLOR: #1c1c1c}
+INPUT[type=submit]:hover, INPUT[type=button]:hover, BUTTON:hover	{BACKGROUND-COLOR: #5fa197}
+INPUT[type=button].tf-run-secondary	{BACKGROUND: transparent; COLOR: var(--run-text)}
+INPUT[type=button].tf-run-secondary:hover	{BACKGROUND: var(--run-card)}
+.fg, TD[background*="proglass.gif"], TD[background*="progressbar.gif"]	{BACKGROUND: #508f86}
+TD[background*="proglass.gif"] .tinypercent	{COLOR: #1c1c1c}
+.tf-run-bar SPAN, .tf-run-progress SPAN	{BACKGROUND: #508f86}
+"""
 
 def style_tweaks(s):
     for pat, rep in STYLE:
         s, n = re.subn(pat, rep, s, flags=re.S)
         if n == 0:
             raise SystemExit("style tweak did not match: " + pat[:60])
-    return s
+    return s + BUTTON_BAR
 
 def main():
     if os.path.exists(DST):
@@ -152,7 +171,7 @@ def main():
         if name == "style.css":
             s = style_tweaks(s)
         elif name == "dtree.css":
-            s = s.replace("Outfit", '"Source Sans 3"')
+            s = s.replace("Outfit", '"Inter Tight"').replace("font-weight: 300", "font-weight: 100").replace("#8e8e8e", "#bdbdb9")
         with open(p, "w", encoding="utf-8", newline="") as f:
             f.write(s)
     report = []
