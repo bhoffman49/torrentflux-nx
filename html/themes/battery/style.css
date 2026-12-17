@@ -1,21 +1,21 @@
 /* TorrentFlux "battery" theme - neutral charcoal panels with one teal accent, title-case
-   headings, Inter Tight (Thin 100 body text) and teal line icons (dark admin-dashboard look).
+   headings, Inter Tight (Regular 400 body text) and teal line icons (dark admin-dashboard look).
    Built from walnut by docs/theme-tools/battery/build-from-walnut.py - change the script, not this file. */
 /* palette: page #242424  panel #2e2e2e  panel-alt #333333  head #292929  line #3c3c3c  input-line #4a4a4a
             text #e6e6e6  soft #cfcfcf  muted text #bdbdb9 (dim icons stay grey)
             teal #3cc4c0  teal-light #6fd8d4  teal-dark #2a9a97
             green #6cc08b  red #d96b6b  amber #e0b860 */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100;300;400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap');
 
-BODY		{FONT-FAMILY: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif; FONT-SIZE: 14px; FONT-WEIGHT: 100; COLOR: #e6e6e6; BACKGROUND-COLOR: #242424}
+BODY		{FONT-FAMILY: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif; FONT-SIZE: 14px; FONT-WEIGHT: 400; COLOR: #e6e6e6; BACKGROUND-COLOR: #242424}
 FONT		{FONT-FAMILY: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif; FONT-SIZE: 14px}
-TD		{FONT-FAMILY: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif; FONT-SIZE: 14px; FONT-WEIGHT: 100; COLOR: #cfcfcf}
+TD		{FONT-FAMILY: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif; FONT-SIZE: 14px; FONT-WEIGHT: 400; COLOR: #cfcfcf}
 P		{FONT-FAMILY: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif; FONT-SIZE: 14px}
 DIV		{FONT-FAMILY: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif; FONT-SIZE: 14px}
 FORM		{FONT-FAMILY: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif; FONT-SIZE: 14px}
 
-INPUT, TEXTAREA, SELECT	{FONT-FAMILY: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif; FONT-SIZE: 14px; FONT-WEIGHT: 100; COLOR: #e6e6e6; BACKGROUND-COLOR: #242424; BORDER: 1px solid #4a4a4a; BORDER-RADIUS: 3px; PADDING: 5px 9px}
+INPUT, TEXTAREA, SELECT	{FONT-FAMILY: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif; FONT-SIZE: 14px; FONT-WEIGHT: 400; COLOR: #e6e6e6; BACKGROUND-COLOR: #242424; BORDER: 1px solid #4a4a4a; BORDER-RADIUS: 3px; PADDING: 5px 9px}
 INPUT:focus, TEXTAREA:focus, SELECT:focus	{BORDER-COLOR: #3cc4c0; OUTLINE: none}
 INPUT[type=submit], INPUT[type=button], BUTTON	{BACKGROUND-COLOR: #3cc4c0; COLOR: #242424; BORDER: 0; BORDER-RADIUS: 3px; PADDING: 6px 18px; FONT-FAMILY: "Inter Tight", "Helvetica Neue", Arial, sans-serif; FONT-SIZE: 13px; FONT-WEIGHT: 600; LETTER-SPACING: .3px; CURSOR: pointer}
 INPUT[type=submit]:hover, INPUT[type=button]:hover, BUTTON:hover	{BACKGROUND-COLOR: #6fd8d4}
@@ -26,21 +26,21 @@ A:visited       {BACKGROUND: none; COLOR: #3cc4c0; FONT-SIZE: 14px; FONT-FAMILY:
 A:active        {BACKGROUND: none; COLOR: #6fd8d4; FONT-SIZE: 14px; FONT-FAMILY: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif; TEXT-DECORATION: none}
 A:hover         {BACKGROUND: none; COLOR: #6fd8d4; FONT-SIZE: 14px; FONT-FAMILY: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif; TEXT-DECORATION: none}
 
-.titleblack	{BACKGROUND: none; COLOR: #e6e6e6; FONT-SIZE: 18px; FONT-WEIGHT: 100; FONT-FAMILY: "Inter Tight", "Helvetica Neue", Arial, sans-serif; LETTER-SPACING: .3px; TEXT-DECORATION: none}
-.title		{FONT-FAMILY: "Inter Tight", "Helvetica Neue", Arial, sans-serif; FONT-WEIGHT: 400; COLOR: #e6e6e6; FONT-SIZE: 16px; LETTER-SPACING: .2px}
-.block-title	{BACKGROUND: none; COLOR: #e6e6e6; FONT-SIZE: 15px; FONT-WEIGHT: 400; LETTER-SPACING: .2px}
+.titleblack	{BACKGROUND: none; COLOR: #e6e6e6; FONT-SIZE: 18px; FONT-WEIGHT: 400; FONT-FAMILY: "Inter Tight", "Helvetica Neue", Arial, sans-serif; LETTER-SPACING: .3px; TEXT-DECORATION: none}
+.title		{FONT-FAMILY: "Inter Tight", "Helvetica Neue", Arial, sans-serif; FONT-WEIGHT: 500; COLOR: #e6e6e6; FONT-SIZE: 16px; LETTER-SPACING: .2px}
+.block-title	{BACKGROUND: none; COLOR: #e6e6e6; FONT-SIZE: 15px; FONT-WEIGHT: 500; LETTER-SPACING: .2px}
 .content	{BACKGROUND: none; COLOR: #d96b6b; FONT-SIZE: 14px}
-.storytitle	{BACKGROUND: none; COLOR: #e6e6e6; FONT-SIZE: 14px; FONT-WEIGHT: 400; TEXT-DECORATION: none}
-.storycat	{BACKGROUND: none; COLOR: #e6e6e6; FONT-SIZE: 14px; FONT-WEIGHT: 400; TEXT-DECORATION: underline}
-.boxtitle	{BACKGROUND: none; COLOR: #e6e6e6; FONT-SIZE: 15px; FONT-WEIGHT: 400; LETTER-SPACING: .2px; TEXT-DECORATION: none}
+.storytitle	{BACKGROUND: none; COLOR: #e6e6e6; FONT-SIZE: 14px; FONT-WEIGHT: 500; TEXT-DECORATION: none}
+.storycat	{BACKGROUND: none; COLOR: #e6e6e6; FONT-SIZE: 14px; FONT-WEIGHT: 500; TEXT-DECORATION: underline}
+.boxtitle	{BACKGROUND: none; COLOR: #e6e6e6; FONT-SIZE: 15px; FONT-WEIGHT: 500; LETTER-SPACING: .2px; TEXT-DECORATION: none}
 .boxcontent	{BACKGROUND: none; COLOR: #cfcfcf; FONT-SIZE: 14px}
-.option		{BACKGROUND: none; COLOR: #e6e6e6; FONT-SIZE: 14px; FONT-WEIGHT: 400; TEXT-DECORATION: none}
+.option		{BACKGROUND: none; COLOR: #e6e6e6; FONT-SIZE: 14px; FONT-WEIGHT: 500; TEXT-DECORATION: none}
 .adminlink	{BACKGROUND: none; COLOR: #3cc4c0; FONT-SIZE: 14px; TEXT-DECORATION: none}
 
-.tiny		{BACKGROUND: none; COLOR: #bdbdb9; FONT-SIZE: 12px; FONT-WEIGHT: 100; TEXT-DECORATION: none}
-.tinywhite	{BACKGROUND: none; COLOR: #bdbdb9; FONT-SIZE: 12px; FONT-WEIGHT: 100; TEXT-DECORATION: none}
-.tinyunderline	{BACKGROUND: none; COLOR: #bdbdb9; FONT-SIZE: 12px; FONT-WEIGHT: 100; TEXT-DECORATION: underline}
-.tinypercent	{BACKGROUND: none; COLOR: #bdbdb9; FONT-SIZE: 12px; FONT-WEIGHT: 100; TEXT-DECORATION: none}
+.tiny		{BACKGROUND: none; COLOR: #bdbdb9; FONT-SIZE: 12px; FONT-WEIGHT: 400; TEXT-DECORATION: none}
+.tinywhite	{BACKGROUND: none; COLOR: #bdbdb9; FONT-SIZE: 12px; FONT-WEIGHT: 400; TEXT-DECORATION: none}
+.tinyunderline	{BACKGROUND: none; COLOR: #bdbdb9; FONT-SIZE: 12px; FONT-WEIGHT: 400; TEXT-DECORATION: underline}
+.tinypercent	{BACKGROUND: none; COLOR: #bdbdb9; FONT-SIZE: 12px; FONT-WEIGHT: 400; TEXT-DECORATION: none}
 
 /* progress bar: .bg = empty track, .fg = filled part */
 .bg { border: 0px; background-color: #3c3c3c; }
@@ -54,13 +54,13 @@ HR				{BORDER: 0; BORDER-TOP: 1px solid #3c3c3c}
 
 /* table column headings (User, Hits, File ...): small spaced uppercase in muted taupe */
 TD:not([background]):has(> DIV.title)	{BACKGROUND-COLOR: #292929; BORDER-BOTTOM: 1px solid #3c3c3c}
-TD:not([background]) > DIV.title	{COLOR: #bdbdb9; FONT-SIZE: 12px; FONT-WEIGHT: 400; TEXT-TRANSFORM: uppercase; LETTER-SPACING: 1px}
+TD:not([background]) > DIV.title	{COLOR: #bdbdb9; FONT-SIZE: 12px; FONT-WEIGHT: 500; TEXT-TRANSFORM: uppercase; LETTER-SPACING: 1px}
 
 /* page header (DisplayHead and index.php): page-coloured band, plain wordmark, teal rule */
 BODY > DIV[align=center] > TABLE[border="0"][cellpadding="0"][cellspacing="0"] > TBODY > TR:first-child > TD > TABLE > TBODY > TR:first-child > TD[background*="bar.gif"],
 BODY > TABLE TD[colspan="2"][background*="bar.gif"]	{BACKGROUND: #242424; BORDER-BOTTOM: 1px solid #3cc4c0; PADDING: 14px 14px}
 BODY > DIV[align=center] > TABLE[border="0"][cellpadding="0"][cellspacing="0"] > TBODY > TR:first-child > TD > TABLE > TBODY > TR:first-child > TD[background*="bar.gif"] .title,
-BODY > TABLE TD[colspan="2"][background*="bar.gif"] .title	{FONT-SIZE: 16px; FONT-WEIGHT: 400; LETTER-SPACING: .3px}
+BODY > TABLE TD[colspan="2"][background*="bar.gif"] .title	{FONT-SIZE: 16px; FONT-WEIGHT: 500; LETTER-SPACING: .3px}
 
 /* admin sub-menu (admin | settings | queue ...): dark band, soft links, teal on hover */
 TD[background*="bar.gif"]:has(> DIV > A > FONT.adminlink)	{BACKGROUND: #292929; BORDER-BOTTOM: 1px solid #3c3c3c; COLOR: #555555}
@@ -90,7 +90,7 @@ TABLE[width="760"], TABLE[width="740"]	{WIDTH: 100%}
 DIV[align=center] > DIV.tiny[align=left]	{OVERFLOW-WRAP: anywhere}
 
 /* theme colours used by the PHP */
-A.tf-nav, A.tf-nav:link, A.tf-nav:visited	{COLOR: #cfcfcf; FONT-FAMILY: "Inter Tight", "Helvetica Neue", Arial, sans-serif; FONT-SIZE: 14px; FONT-WEIGHT: 400; LETTER-SPACING: .2px; TEXT-DECORATION: none; PADDING: 0 6px}
+A.tf-nav, A.tf-nav:link, A.tf-nav:visited	{COLOR: #cfcfcf; FONT-FAMILY: "Inter Tight", "Helvetica Neue", Arial, sans-serif; FONT-SIZE: 14px; FONT-WEIGHT: 500; LETTER-SPACING: .2px; TEXT-DECORATION: none; PADDING: 0 6px}
 A.tf-nav:hover			{COLOR: #3cc4c0}
 .tf-error			{COLOR: #d96b6b}
 .tf-errorlist			{FONT-SIZE: 12px}
@@ -151,9 +151,9 @@ LABEL#output B.tf-success	{COLOR: #86d3a1; FONT-SIZE: 18px}
 LABEL#output B.tf-error	{COLOR: #e58585; FONT-SIZE: 16px}
 
 /* hover popups (overlib) */
-.overCaption	{font-family: "Inter Tight", arial; color: #e6e6e6; font-size: 10pt; font-weight: 400;}
-.overClose	{font-family: "Inter Tight", arial; background: #292929; color: #3cc4c0; font-size: 10pt; font-weight: 400;}
-.overBody	{font-family: "Inter Tight", arial; background: #2e2e2e; color: #cfcfcf; font-size: 10pt; font-weight: 100;}
+.overCaption	{font-family: "Inter Tight", arial; color: #e6e6e6; font-size: 10pt; font-weight: 500;}
+.overClose	{font-family: "Inter Tight", arial; background: #292929; color: #3cc4c0; font-size: 10pt; font-weight: 500;}
+.overBody	{font-family: "Inter Tight", arial; background: #2e2e2e; color: #cfcfcf; font-size: 10pt; font-weight: 400;}
 
 /* ---- Run Torrent dialog (rundialog.js on the main page, startpop.php inside it) ---- */
 :root	{--run-bg: #2e2e2e; --run-card: #242424; --run-line: #3c3c3c; --run-text: #e6e6e6; --run-dim: #bdbdb9; --run-accent: #3cc4c0; --run-radius: 6px; --run-error: #d96b6b}
@@ -164,7 +164,7 @@ BODY.tf-run	{MARGIN: 0; BACKGROUND: var(--run-bg); COLOR: var(--run-text)}
 .tf-run-form	{DISPLAY: flex; FLEX-DIRECTION: column; HEIGHT: 100vh; MARGIN: 0}
 .tf-run-head	{DISPLAY: flex; ALIGN-ITEMS: flex-start; GAP: 12px; PADDING: 16px 20px 14px; BORDER-BOTTOM: 1px solid var(--run-line)}
 .tf-run-kicker	{FONT-SIZE: 11px; FONT-WEIGHT: 600; LETTER-SPACING: .14em; TEXT-TRANSFORM: uppercase; COLOR: var(--run-accent)}
-.tf-run-head H1, .tf-run-pagehead H1	{MARGIN: 3px 0 0; LINE-HEIGHT: 1.25; COLOR: var(--run-text); OVERFLOW-WRAP: anywhere; FONT-FAMILY: "Inter Tight", "Helvetica Neue", Arial, sans-serif; FONT-WEIGHT: 100; FONT-SIZE: 18px; LETTER-SPACING: .5px}
+.tf-run-head H1, .tf-run-pagehead H1	{MARGIN: 3px 0 0; LINE-HEIGHT: 1.25; COLOR: var(--run-text); OVERFLOW-WRAP: anywhere; FONT-FAMILY: "Inter Tight", "Helvetica Neue", Arial, sans-serif; FONT-WEIGHT: 400; FONT-SIZE: 18px; LETTER-SPACING: .5px}
 BUTTON.tf-run-x	{MARGIN-LEFT: auto; FLEX: none; BACKGROUND: none; BOX-SHADOW: none; BORDER: 0; COLOR: var(--run-dim); FONT-SIZE: 18px; LINE-HEIGHT: 1; PADDING: 4px 6px; CURSOR: pointer}
 BUTTON.tf-run-x:hover	{BACKGROUND: none; COLOR: var(--run-text)}
 .tf-run-body	{FLEX: 1; OVERFLOW-Y: auto; PADDING: 16px 20px 20px; SCROLLBAR-WIDTH: thin; SCROLLBAR-COLOR: var(--run-line) transparent}

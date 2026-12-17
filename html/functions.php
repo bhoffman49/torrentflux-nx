@@ -503,6 +503,12 @@ function resetOwner($file)
             $rtnValue = GetSuperAdmin();
         }
 
+        // still nobody: log nothing (an empty owner would be "reset" again on every page view)
+        if ($rtnValue == "")
+        {
+            return "";
+        }
+
         $host_resolved = $cfg['ip'];
         $create_time = time();
 
@@ -1098,7 +1104,9 @@ function GetSuperAdmin()
 
     $rtnValue = "";
 
-    $sql = "select user_id from tf_users WHERE user_level=2";
+    // any level above 1 is a super admin (as in IsSuperAdmin); "=2" found nobody when the
+    // super admin's level was higher, and resetOwner then logged an empty owner on every page view
+    $sql = "select user_id from tf_users WHERE user_level>=2 ORDER BY user_level DESC, user_id";
     $rtnValue = $db->GetOne($sql);
     showError($db,$sql);
     return $rtnValue;

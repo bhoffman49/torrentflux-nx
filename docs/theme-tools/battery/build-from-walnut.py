@@ -3,7 +3,7 @@
 
 battery = walnut's layout and Material icons, recoloured: neutral charcoal panels and one
 teal accent (a dark "admin dashboard" look) instead of warm charcoal and bronze, plus
-Inter Tight (Thin 100 body text) and title-case headings instead of Outfit and spaced capitals.
+Inter Tight (Regular 400 body text) and title-case headings instead of Outfit and spaced capitals.
 
 Every walnut icon is a single flat colour with an alpha channel (see the walnut
 build-*.sh scripts), so swapping the colour and keeping the alpha is exact.
@@ -103,7 +103,7 @@ def _save_gif(rgba, path):
     p.save(path, "GIF", transparency=255)
 
 HEADER = """/* TorrentFlux "battery" theme - neutral charcoal panels with one teal accent, title-case
-   headings, Inter Tight (Thin 100 body text) and teal line icons (dark admin-dashboard look).
+   headings, Inter Tight (Regular 400 body text) and teal line icons (dark admin-dashboard look).
    Built from walnut by docs/theme-tools/battery/build-from-walnut.py - change the script, not this file. */
 /* palette: page #242424  panel #2e2e2e  panel-alt #333333  head #292929  line #3c3c3c  input-line #4a4a4a
             text #e6e6e6  soft #cfcfcf  muted text #bdbdb9 (dim icons stay grey)
@@ -114,7 +114,7 @@ HEADER = """/* TorrentFlux "battery" theme - neutral charcoal panels with one te
 # (pattern, replacement) on style.css after the colour swap: font and heading style
 STYLE = [
     (r"\A/\* TorrentFlux \"battery\".*?amber #e0b860 \*/\n", HEADER),
-    (r"family=Outfit:wght@200;300;400;600", "family=Inter+Tight:wght@100;300;400;600"),
+    (r"family=Outfit:wght@200;300;400;600", "family=Inter+Tight:wght@400;500;600"),
     (r"Outfit", '"Inter Tight"'),
     # page, panel and box titles: title case, no wide spacing (walnut: spaced capitals)
     (r"(\.titleblack\t\{[^}]*?)TEXT-TRANSFORM: uppercase; LETTER-SPACING: [0-9.]+px", r"\1LETTER-SPACING: .3px"),
@@ -132,9 +132,13 @@ STYLE = [
     # menu links: normal case
     (r"(A\.tf-nav, A\.tf-nav:link, A\.tf-nav:visited\t\{[^}]*?)TEXT-TRANSFORM: uppercase; LETTER-SPACING: 1px", r"\1LETTER-SPACING: .2px"),
     # (these run last: the rules above still match walnut's weights)
-    # body and small text: Inter Tight Thin 100 (walnut: 300); headings and buttons keep 400/600
-    (r"FONT-WEIGHT: 300", "FONT-WEIGHT: 100"),
-    (r"font-weight: 300", "font-weight: 100"),
+    # one step heavier than walnut for a clean, clear read on the dark panels: headings and labels
+    # 400 -> 500 first, then body text 300 -> 400 (Thin 100 and Light 300 were tried on 2026-12-16;
+    # their thin strokes smeared at 12-14px on a normal screen). Buttons stay 600.
+    (r"FONT-WEIGHT: 400", "FONT-WEIGHT: 500"),
+    (r"font-weight: 400", "font-weight: 500"),
+    (r"FONT-WEIGHT: 300", "FONT-WEIGHT: 400"),
+    (r"font-weight: 300", "font-weight: 400"),
     # muted text a little lighter than the dim icons (user's choice, 2026-12-16)
     (r"#8e8e8e", "#bdbdb9"),
 ]
@@ -171,7 +175,7 @@ def main():
         if name == "style.css":
             s = style_tweaks(s)
         elif name == "dtree.css":
-            s = s.replace("Outfit", '"Inter Tight"').replace("font-weight: 300", "font-weight: 100").replace("#8e8e8e", "#bdbdb9")
+            s = s.replace("Outfit", '"Inter Tight"').replace("font-weight: 300", "font-weight: 400").replace("#8e8e8e", "#bdbdb9")
         with open(p, "w", encoding="utf-8", newline="") as f:
             f.write(s)
     report = []

@@ -13,7 +13,7 @@ The original 2.x history is kept in [CHANGELOG-2.4.txt](CHANGELOG-2.4.txt).
 - **Phone layout.** Every page fits a phone screen. One shared stylesheet (`phone.css`) turns the torrent list,
   Directory, History, Messages and Search results into cards, folds the top menu behind a Menu button and stacks
   the two-column pages. Wide admin tables swipe sideways. Desktop is unchanged, and every theme keeps its colours.
-- **battery theme**: neutral charcoal with one teal accent, title-case headings, Inter Tight (Thin 100 body text), teal line icons.
+- **battery theme**: neutral charcoal with one teal accent, title-case headings, Inter Tight (Regular 400 body text), teal line icons.
   It is built from walnut by `docs/theme-tools/battery/build-from-walnut.py`.
 
 ### Removed
@@ -23,6 +23,9 @@ The original 2.x history is kept in [CHANGELOG-2.4.txt](CHANGELOG-2.4.txt).
 - Torrents whose names contain `..` (for example `9.7.0..x64.torrent`) could not be deleted, started or opened in
   Details.
 - The message compose box no longer puts line breaks into a message where the box happened to wrap.
+- A torrent with no upload record (for example a .torrent copied straight into the folder) logged a "Reset Owner"
+  row with an empty owner on every page view when the super admin's user level was above 2. The super admin is now
+  found by level 2 or higher (as `IsSuperAdmin()` already did), and an empty owner is never logged.
 
 ## [1.1.1] — 2026-11-06
 
