@@ -205,33 +205,88 @@ function searchMagnet(row)
         });
 }
 
-// clipboard API needs https or localhost; fall back to a selected text box
-function searchClipboard(text)
+// old way: copy from a selected, hidden text box (works on plain http, and only while the click is still "fresh")
+function searchCopyOld(text)
 {
-    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
-    return new Promise(function (resolve, reject) {
-        var ta = document.createElement("textarea");
-        ta.value = text;
-        ta.setAttribute("readonly", "");
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        var ok = false;
-        try { ok = document.execCommand("copy"); } catch (e) { }
-        document.body.removeChild(ta);
-        if (ok) resolve(); else reject(new Error("Your browser blocked the copy."));
-    });
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { }
+    document.body.removeChild(ta);
+    return ok;
 }
 
+// clipboard API (https or localhost), else the old way
+function searchClipboard(text)
+{
+    var old = function () {
+        if (!searchCopyOld(text)) throw new Error("Your browser blocked the copy.");
+    };
+    if (navigator.clipboard && window.isSecureContext)
+        return navigator.clipboard.writeText(text).catch(old);
+    return new Promise(function (resolve) { old(); resolve(); });
+}
+
+// the browser refused the copy: show the link in a selected box under the buttons to copy by hand
+function searchShowMagnet(row, magnet)
+{
+    var cell = row.querySelector(".tf-search-actions");
+    var box = cell.querySelector(".tf-search-magnetbox");
+    if (!box)
+    {
+        box = document.createElement("input");
+        box.type = "text";
+        box.readOnly = true;
+        box.className = "tf-search-magnetbox";
+        box.setAttribute("aria-label", "Magnet link");
+        /* own full-width line under the buttons (the phone layout makes this cell a flex row); 16px: no iOS zoom */
+        box.style.cssText = "display:block; width:100%; flex:1 1 100%; box-sizing:border-box; margin-top:6px; font-size:16px";
+        cell.style.flexWrap = "wrap";
+        cell.appendChild(box);
+    }
+    box.value = magnet;
+    box.focus();
+    box.select();
+    searchToast("Your browser wouldn't copy it - the link is selected below the buttons, copy it from there");
+}
+
+// Browsers only let a page write to the clipboard during the click. When the link must be
+// looked up first (a few seconds), the copy is handed to the browser as a promise
+// (ClipboardItem), so Safari on iPhone/iPad and Chrome still count it as part of the click.
 function searchCopy(btn)
 {
     var row = btn.closest("tr");
+    var copied;
     btn.disabled = true;
-    searchMagnet(row)
-        .then(searchClipboard)
+    if (row.dataset.magnet)
+    {
+        copied = searchClipboard(row.dataset.magnet);
+    }
+    else if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write && window.isSecureContext)
+    {
+        var lookup = searchMagnet(row);
+        lookup.catch(function () { });
+        copied = navigator.clipboard.write([new ClipboardItem({
+            "text/plain": lookup.then(function (m) { return new Blob([m], { type: "text/plain" }); })
+        })]).catch(function () {
+            return lookup.then(searchClipboard);
+        });
+    }
+    else
+    {
+        copied = searchMagnet(row).then(searchClipboard);
+    }
+    copied
         .then(function () { searchToast("Magnet link copied"); })
-        .catch(function (e) { searchToast(e.message, true); })
+        .catch(function (e) {
+            if (row.dataset.magnet) searchShowMagnet(row, row.dataset.magnet);
+            else searchToast(e.message, true);
+        })
         .then(function () { btn.disabled = false; });
 }
 

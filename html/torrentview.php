@@ -68,8 +68,18 @@ function tfLoadTorrent($torrent)
 {
     global $cfg;
     $t = array('torrent' => $torrent, 'path' => $cfg["torrent_file_path"].$torrent);
-    $t['meta'] = BDecode(file_get_contents($t['path']));
-    $info = $t['meta']['info'];
+    $t['meta'] = BDecode(@file_get_contents($t['path']));
+    $info = (is_array($t['meta']) && isset($t['meta']['info']) && is_array($t['meta']['info'])) ? $t['meta']['info'] : null;
+
+    // unreadable (damaged, or a v2-only torrent with no v1 file list): say so instead of a blank page
+    if ($info === null || !isset($info['name']) || (!isset($info['files']) && !isset($info['length'])))
+    {
+        echo "<div style=\"margin:20px auto; max-width:560px; padding:12px 16px; border:1px solid #c8102e; border-left-width:5px; background:#fff1c2; color:#000; text-align:left\">"
+            ."<b>This .torrent file can't be read</b><br>".htmlentities($torrent, ENT_QUOTES)."<br><br>"
+            ."It may be damaged, or it may use only the newer BitTorrent v2 format, which this version can't show yet. "
+            ."You can still delete it from the torrent list.<br><br><a href=\"index.php\">[Return to Torrents]</a></div>";
+        exit();
+    }
     $t['name'] = $info['name'];
 
     // file index => array(path, size); index order is what the .prio file and Transmission use

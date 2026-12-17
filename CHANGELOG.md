@@ -26,6 +26,13 @@ The original 2.x history is kept in [CHANGELOG-2.4.txt](CHANGELOG-2.4.txt).
 - A torrent with no upload record (for example a .torrent copied straight into the folder) logged a "Reset Owner"
   row with an empty owner on every page view when the super admin's user level was above 2. The super admin is now
   found by level 2 or higher (as `IsSuperAdmin()` already did), and an empty owner is never logged.
+- BitTorrent v2 / hybrid torrents (for example NixOS images) showed 0 KB in the list and a blank Run window and
+  Details page: the torrent reader took the empty file name v2 uses in its file tree for a read error. It now only
+  stops on a real error, and a .torrent that truly can't be read shows a message instead of a blank page.
+- Search: Copy Magnet failed when the link had to be looked up first (Internet Archive), because browsers only allow
+  a copy during the click itself - Safari on iPhone most strictly. The copy is now handed to the browser while the
+  lookup runs; if the browser still refuses, the link appears selected under the buttons to copy by hand.
+- battery: secondary buttons (Copy Magnet, Cancel, Close) have a teal outline instead of looking greyed out.
 
 ## [1.1.1] — 2026-11-06
 

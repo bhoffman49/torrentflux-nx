@@ -152,7 +152,8 @@ class BDecode
 
             $value = $this->decodeEntry($wholefile, $offset);
 
-            if ($value[0] === false)
+            // (a nested dictionary that fails returns plain false, not array(false))
+            if (!is_array($value) || $value[0] === false)
             {
                 return array(false);
             }
@@ -193,8 +194,10 @@ class BDecode
                 $offset++;
                 break;
             }
+            // Keys may be "" or "0": v2/hybrid torrents list each file in "file tree" under an
+            // empty-string key, so only a real decode error (false) counts as a failure here.
             $left = $this->decodeEntry($wholefile, $offset);
-            if (!$left[0])
+            if (!is_array($left) || $left[0] === false || !is_string($left[0]))
             {
                 return false;
             }
@@ -205,7 +208,7 @@ class BDecode
 
                 $value = $this->decodedict($wholefile, $offset);
 
-                if (!$value[0])
+                if (!is_array($value) || $value[0] === false)
                 {
                     return false;
                 }
@@ -231,7 +234,7 @@ class BDecode
             {
                 $value = $this->decodeEntry($wholefile, $offset);
 
-                if ($value[0] === false)
+                if (!is_array($value) || $value[0] === false)
                 {
                     return false;
                 }

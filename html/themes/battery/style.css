@@ -273,8 +273,9 @@ TD.tf-search-actions INPUT	{MARGIN-LEFT: 6px}
 /* ---- buttons and progress bars: calmer teal #508f86 (links and icons keep #3cc4c0) ---- */
 INPUT[type=submit], INPUT[type=button], BUTTON	{BACKGROUND-COLOR: #508f86; COLOR: #1c1c1c}
 INPUT[type=submit]:hover, INPUT[type=button]:hover, BUTTON:hover	{BACKGROUND-COLOR: #5fa197}
-INPUT[type=button].tf-run-secondary	{BACKGROUND: transparent; COLOR: var(--run-text)}
-INPUT[type=button].tf-run-secondary:hover	{BACKGROUND: var(--run-card)}
+INPUT[type=button].tf-run-secondary	{BACKGROUND: transparent; COLOR: #5fa197; BOX-SHADOW: inset 0 0 0 1px #508f86}
+INPUT[type=button].tf-run-secondary:hover	{BACKGROUND: rgba(80,143,134,.18); COLOR: #7cc0b5}
+INPUT[type=button]:disabled, INPUT[type=submit]:disabled	{OPACITY: .55; CURSOR: progress}
 .fg, TD[background*="proglass.gif"], TD[background*="progressbar.gif"]	{BACKGROUND: #508f86}
 TD[background*="proglass.gif"] .tinypercent	{COLOR: #1c1c1c}
 .tf-run-bar SPAN, .tf-run-progress SPAN	{BACKGROUND: #508f86}
