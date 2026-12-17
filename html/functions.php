@@ -2268,12 +2268,15 @@ function SecurityClean($string)
         return $string;
     }
     
-    $array = array("<", ">", "\\", "//", "..", "'", "/");
+    // ".." is NOT stripped: "/" and "\" are, so the result can never leave the
+    // folder, and stripping ".." broke names like "9.7.0..x64....Crack.torrent"
+    // (delete/start/details then aimed at a file that does not exist).
+    $array = array("<", ">", "\\", "//", "'", "/");
     foreach ($array as $char)
     {
-        $string = str_replace($char, NULL, $string);
+        $string = str_replace($char, "", $string);
     }
-        
+
     if( (strtolower( substr( $string, -8 ) ) == ".torrent") || (strtolower( substr( $string, -5 ) ) == ".stat") )
     {
         // we are good
