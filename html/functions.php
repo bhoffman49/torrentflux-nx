@@ -1139,6 +1139,21 @@ function GetRSSLinks()
 
 // ***************************************************************************
 // ***************************************************************************
+// tfPhoneHead()
+// Phone layout: the viewport tag plus ONE shared stylesheet for every theme.
+// phone.css only changes layout on narrow screens; colours stay the theme's.
+// Call it AFTER the theme's style.css link.
+function tfPhoneHead($viewport=true)
+{
+    if ($viewport)
+    {
+        echo "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n";
+    }
+    echo "<link rel=\"StyleSheet\" href=\"phone.css?v=".@filemtime("phone.css")."\" type=\"text/css\">\n";
+}
+
+// ***************************************************************************
+// ***************************************************************************
 // Display the header portion of admin views
 function DisplayHead($subTopic, $showButtons=true, $refresh="", $percentdone="")
 {
@@ -1154,6 +1169,7 @@ function DisplayHead($subTopic, $showButtons=true, $refresh="", $percentdone="")
         <META HTTP-EQUIV="Pragma" CONTENT="no-cache" charset="<?php echo _CHARSET ?>">
 
     <?php
+    tfPhoneHead();
     if ($refresh != "")
     {
         echo "<meta http-equiv=\"REFRESH\" content=\"".$refresh."\">";
@@ -1164,11 +1180,11 @@ function DisplayHead($subTopic, $showButtons=true, $refresh="", $percentdone="")
     <body topmargin="8" leftmargin="5" bgcolor="<?php echo $cfg["main_bgcolor"] ?>">
 
     <div align="center">
-    <table border="0" cellpadding="0" cellspacing="0">
+    <table border="0" cellpadding="0" cellspacing="0" class="tf-frame">
     <tr>
         <td>
 
-    <table border="1" bordercolor="<?php echo $cfg["table_border_dk"] ?>" cellpadding="4" cellspacing="0">
+    <table border="1" bordercolor="<?php echo $cfg["table_border_dk"] ?>" cellpadding="4" cellspacing="0" class="tf-frame-box">
     <tr>
         <td bgcolor="<?php echo $cfg["main_bgcolor"] ?>" background="themes/<?php echo $cfg["theme"] ?>/images/bar.gif">
         <?php DisplayTitleBar($cfg["pagetitle"]." - ".$subTopic, $showButtons); ?>
@@ -1178,7 +1194,7 @@ function DisplayHead($subTopic, $showButtons=true, $refresh="", $percentdone="")
     <td bgcolor="<?php echo $cfg["table_header_bg"] ?>">
     <div align="center">
 
-    <table width="100%" bgcolor="<?php echo $cfg["body_data_bg"] ?>">
+    <table width="100%" bgcolor="<?php echo $cfg["body_data_bg"] ?>" class="tf-frame-body">
      <tr><td>
 <?php
 }
@@ -1241,14 +1257,18 @@ function DisplayTitleBar($pageTitleText, $showButtons=true)
 {
     global $cfg, $db;
     ?>
-        <table width="100%" cellpadding="0" cellspacing="0" border="0">
+        <table width="100%" cellpadding="0" cellspacing="0" border="0" class="tf-titlebar">
         <tr>
-            <td align="left"><font class="title"><?php echo $pageTitleText ?></font></td>
+            <td align="left" class="tf-titlecell"><font class="title"><?php echo $pageTitleText ?></font></td>
 
     <?php
     if ($showButtons)
     {
-        echo "<td align=right>";
+        echo "<td align=right class=\"tf-navcell\">";
+        // Phones: the links fold behind a Menu button (CSS only, see phone.css)
+        echo "<input type=\"checkbox\" id=\"tf-menu-toggle\" class=\"tf-menu-toggle\" aria-label=\"Menu\">";
+        echo "<label for=\"tf-menu-toggle\" class=\"tf-menu-btn\">&#9776; Menu</label>";
+        echo "<span class=\"tf-menu\">";
         // Top Buttons
         echo "&nbsp;&nbsp;";
 
@@ -1276,6 +1296,7 @@ function DisplayTitleBar($pageTitleText, $showButtons=true)
         }
 
         echo "<a href=\"logout.php\" class=\"tf-nav\">Logout</a>";
+        echo "</span>";
     }
 ?>
             </td>
@@ -2290,6 +2311,23 @@ function SecurityClean($string)
 }
 
 //**************************************************************************
+// tfListHeader()
+// One header row of the torrent list. On phones (phone.css) only the first
+// cell shows, as a section heading above the cards.
+function tfListHeader($firstTitle)
+{
+    global $cfg;
+    $cell = "<td background=\"themes/".$cfg["theme"]."/images/bar.gif\" bgcolor=\"".$cfg["table_header_bg"]."\"><div align=center class=\"title\">";
+    echo "<tr class=\"tf-list-head\">";
+    echo str_replace("<td ", "<td class=\"tf-c-name\" ", $cell).$firstTitle."</div></td>";
+    foreach (array("Size", _USER, _STATUS, _ESTIMATEDTIME, _ADMIN) as $title)
+    {
+        echo $cell.$title."</div></td>";
+    }
+    echo "</tr>\n";
+}
+
+//**************************************************************************
 // getDirList()
 // This method Builds and displays the Torrent Section of the Index Page
 function getDirList($dirName)
@@ -2420,10 +2458,11 @@ function getDirList($dirName)
 
         $hd = getStatusImage($af);
 
-        $output .= "<tr><td class=\"tiny\"><img src=\"".ThemeImages()."".$hd->image."\" width=16 height=16 title=\"".$hd->title.$entry."\" border=0 align=\"absmiddle\">".$torrentfilelink.$displayname."</td>";
-        $output .= "<td align=\"right\"><font class=\"tiny\">".formatBytesToKBMGGB($af->size)."</font></td>";
-        $output .= "<td align=\"center\"><a href=\"message.php?to_user=".$torrentowner."\"><font class=\"tiny\">".$torrentowner."</font></a></td>";
-        $output .= "<td valign=\"bottom\"><div align=\"center\">";
+        // tf-row / tf-c-* classes: phone.css turns each row into a card on narrow screens
+        $output .= "<tr class=\"tf-row\"><td class=\"tiny tf-c-name\"><img src=\"".ThemeImages()."".$hd->image."\" width=16 height=16 title=\"".$hd->title.$entry."\" border=0 align=\"absmiddle\">".$torrentfilelink.$displayname."</td>";
+        $output .= "<td align=\"right\" class=\"tf-c-size\"><font class=\"tiny\">".formatBytesToKBMGGB($af->size)."</font></td>";
+        $output .= "<td align=\"center\" class=\"tf-c-user\"><a href=\"message.php?to_user=".$torrentowner."\"><font class=\"tiny\">".$torrentowner."</font></a></td>";
+        $output .= "<td valign=\"bottom\" class=\"tf-c-status\"><div align=\"center\">";
 
         if ($af->running == "2")
         {
@@ -2528,17 +2567,17 @@ function getDirList($dirName)
                 }
                 $output .= "<a href=\"JavaScript:ShowDetails('downloaddetails.php?alias=".$alias."&torrent=".urlencode($entry)."')\" onmouseover=\"return overlib('".$popup_msg."<br>', CSSCLASS);\" onmouseout=\"return nd();\">";
                 $output .= "<font class=\"tiny\"><strong>".$af->percent_done."%</strong> @ ".$af->down_speed."</font></a><br>";
-                $output .= "<table width=\"100\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\">";
-                $output .= "<tr><td background=\"themes/".$cfg["theme"]."/images/progressbar.gif\" bgcolor=\"".$progress_color."\"><img src=\"".ThemeImages()."blank.gif\" width=\"".$graph_width."\" height=\"".$bar_width."\" border=\"0\"></td>";
-                $output .= "<td bgcolor=\"".$background."\"><img src=\"".ThemeImages()."blank.gif\" width=\"".(100 - $graph_width)."\" height=\"".$bar_width."\" border=\"0\"></td>";
+                $output .= "<table width=\"100\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" class=\"tf-bar\">";
+                $output .= "<tr><td width=\"".$graph_width."%\" background=\"themes/".$cfg["theme"]."/images/progressbar.gif\" bgcolor=\"".$progress_color."\"><img src=\"".ThemeImages()."blank.gif\" width=\"".$graph_width."\" height=\"".$bar_width."\" border=\"0\"></td>";
+                $output .= "<td width=\"".(100 - $graph_width)."%\" bgcolor=\"".$background."\"><img src=\"".ThemeImages()."blank.gif\" width=\"".(100 - $graph_width)."\" height=\"".$bar_width."\" border=\"0\"></td>";
                 $output .= "</tr></table>";
             }
 
         }
 
         $output .= "</div></td>";
-        $output .= "<td><div class=\"tiny\" align=\"center\">".$estTime."</div></td>";
-        $output .= "<td><div align=center>";
+        $output .= "<td class=\"tf-c-eta\"><div class=\"tiny\" align=\"center\">".$estTime."</div></td>";
+        $output .= "<td class=\"tf-c-act\"><div align=center>";
 
         $torrentDetails = _TORRENTDETAILS;
         if ($lastUser != "")
@@ -2644,17 +2683,11 @@ function getDirList($dirName)
     closedir($handle);
 
     // Now spit out the junk
-    echo "<table bgcolor=\"".$cfg["table_data_bg"]."\" width=\"100%\" bordercolor=\"".$cfg["table_border_dk"]."\" border=1 cellpadding=3 cellspacing=0>";
+    echo "<table class=\"tf-list\" bgcolor=\"".$cfg["table_data_bg"]."\" width=\"100%\" bordercolor=\"".$cfg["table_border_dk"]."\" border=1 cellpadding=3 cellspacing=0>";
 
     if (sizeof($arUserTorrent) > 0)
     {
-        echo "<tr><td background=\"themes/".$cfg["theme"]."/images/bar.gif\" bgcolor=\"".$cfg["table_header_bg"]."\"><div align=center class=\"title\">".$cfg["user"].": "._TORRENTFILE."</div></td>";
-        echo "<td background=\"themes/".$cfg["theme"]."/images/bar.gif\" bgcolor=\"".$cfg["table_header_bg"]."\"><div align=center class=\"title\">Size</div></td>";
-        echo "<td background=\"themes/".$cfg["theme"]."/images/bar.gif\" bgcolor=\"".$cfg["table_header_bg"]."\"><div align=center class=\"title\">"._USER."</div></td>";
-        echo "<td background=\"themes/".$cfg["theme"]."/images/bar.gif\" bgcolor=\"".$cfg["table_header_bg"]."\"><div align=center class=\"title\">"._STATUS."</div></td>";
-        echo "<td background=\"themes/".$cfg["theme"]."/images/bar.gif\" bgcolor=\"".$cfg["table_header_bg"]."\"><div align=center class=\"title\">"._ESTIMATEDTIME."</div></td>";
-        echo "<td background=\"themes/".$cfg["theme"]."/images/bar.gif\" bgcolor=\"".$cfg["table_header_bg"]."\"><div align=center class=\"title\">"._ADMIN."</div></td>";
-        echo "</tr>\n";
+        tfListHeader($cfg["user"].": "._TORRENTFILE);
         foreach($arUserTorrent as $torrentrow)
         {
             echo $torrentrow;
@@ -2663,13 +2696,7 @@ function getDirList($dirName)
 
     if (sizeof($arListTorrent) > 0)
     {
-        echo "<tr><td background=\"themes/".$cfg["theme"]."/images/bar.gif\" bgcolor=\"".$cfg["table_header_bg"]."\"><div align=center class=\"title\">"._TORRENTFILE."</div></td>";
-        echo "<td background=\"themes/".$cfg["theme"]."/images/bar.gif\" bgcolor=\"".$cfg["table_header_bg"]."\"><div align=center class=\"title\">Size</div></td>";
-        echo "<td background=\"themes/".$cfg["theme"]."/images/bar.gif\" bgcolor=\"".$cfg["table_header_bg"]."\"><div align=center class=\"title\">"._USER."</div></td>";
-        echo "<td background=\"themes/".$cfg["theme"]."/images/bar.gif\" bgcolor=\"".$cfg["table_header_bg"]."\"><div align=center class=\"title\">"._STATUS."</div></td>";
-        echo "<td background=\"themes/".$cfg["theme"]."/images/bar.gif\" bgcolor=\"".$cfg["table_header_bg"]."\"><div align=center class=\"title\">"._ESTIMATEDTIME."</div></td>";
-        echo "<td background=\"themes/".$cfg["theme"]."/images/bar.gif\" bgcolor=\"".$cfg["table_header_bg"]."\"><div align=center class=\"title\">"._ADMIN."</div></td>";
-        echo "</tr>\n";
+        tfListHeader(_TORRENTFILE);
         foreach($arListTorrent as $torrentrow)
         {
             echo $torrentrow;

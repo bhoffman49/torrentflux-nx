@@ -325,14 +325,15 @@ function ListDirectory($dirName)
             $parentURL="dir.php?dir=" . urlencode($matches[1]);
         }
 
-        echo "<table cellpadding=2 width=740>";
+        // tf-dir / tf-d-* classes: phone.css turns the rows into cards on narrow screens
+        echo "<table cellpadding=2 width=740 class=\"tf-dir\">";
         echo '<form action="multi.php" method="post" name="multidir">';
         echo '<input type="hidden" name="action" value="fileDelete" />';
-        echo '<tr><td colspan="2">';
+        echo '<tr class="tf-dir-top"><td colspan="2" class="tf-d-up">';
         echo "<a href=\"" . $parentURL . "\"><img src=\"".ThemeImages()."up_dir.gif\" width=16 height=16 title=\""._BACKTOPARRENT."\" border=0>["._BACKTOPARRENT."]</a>";
         echo '</td>';
-        echo '<td align="right">Multi-Delete-&gt;</td>';
-        echo '<td align="right"><a href="javascript:document.multidir.submit()" onclick="return ConfirmDelete(\'Multiple Files\')">';
+        echo '<td align="right" class="tf-d-multi">Multi-Delete-&gt;</td>';
+        echo '<td align="right" class="tf-d-act"><a href="javascript:document.multidir.submit()" onclick="return ConfirmDelete(\'Multiple Files\')">';
         echo '<img src="'.ThemeImages().'delete_on.gif" title="Delete Multiple Files" border="0" height="16" width="16"></a>';
         echo '<input type="checkbox" onclick="checkCheck(this);" /></td></tr>';
     }
@@ -350,10 +351,10 @@ function ListDirectory($dirName)
         {
             if (@is_dir($dirName.$entry))
             {
-                echo "<tr bgcolor=\"".$bg."\"><td><a href=\"dir.php?dir=".urlencode($dir.$entry)."\"><img src=\"".ThemeImages()."folder2.gif\" width=\"16\" height=\"16\" title=\"".$entry."\" border=\"0\" align=\"absmiddle\">".$entry."</a></td>";
-                echo "<td>&nbsp;</td>";
-                echo "<td>&nbsp;</td>";
-                echo "<td align=\"right\">";
+                echo "<tr bgcolor=\"".$bg."\" class=\"tf-dir-row tf-dir-folder\"><td class=\"tf-d-name\"><a href=\"dir.php?dir=".urlencode($dir.$entry)."\"><img src=\"".ThemeImages()."folder2.gif\" width=\"16\" height=\"16\" title=\"".$entry."\" border=\"0\" align=\"absmiddle\">".$entry."</a></td>";
+                echo "<td class=\"tf-d-size\">&nbsp;</td>";
+                echo "<td class=\"tf-d-date\">&nbsp;</td>";
+                echo "<td align=\"right\" class=\"tf-d-act\">";
 
                 if ($cfg["enable_maketorrent"])
                 {
@@ -435,8 +436,8 @@ function ListDirectory($dirName)
                     $image = $imageOption;
                 }
 
-                echo "<tr bgcolor=\"".$bg."\">";
-                echo "<td>";
+                echo "<tr bgcolor=\"".$bg."\" class=\"tf-dir-row tf-dir-file\">";
+                echo "<td class=\"tf-d-name\">";
 
                 // Can users download files?
                 if ($cfg["enable_file_download"])
@@ -454,9 +455,9 @@ function ListDirectory($dirName)
                 }
 
                 echo "</td>";
-                echo "<td align=\"right\">".$fileSize." KB</td>";
-                echo "<td>".date("m-d-Y g:i a", $timeStamp)."</td>";
-                echo "<td align=\"right\">";
+                echo "<td align=\"right\" class=\"tf-d-size\">".$fileSize." KB</td>";
+                echo "<td class=\"tf-d-date\">".date("m-d-Y g:i a", $timeStamp)."</td>";
+                echo "<td align=\"right\" class=\"tf-d-act\">";
 
                 if( $cfg["enable_view_nfo"] && (( substr( strtolower($entry), -4 ) == ".nfo" ) || ( substr( strtolower($entry), -4 ) == ".txt" ))  )
                 {

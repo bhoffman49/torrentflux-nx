@@ -76,7 +76,8 @@ else
     // read and display all messages in a list.
     $inx = 0;
     DisplayMessageList();
-    echo "<table width=\"760\" border=1 bordercolor=\"".$cfg["table_admin_border"]."\" cellpadding=\"2\" cellspacing=\"0\" bgcolor=\"".$cfg["table_data_bg"]."\"><tr>";
+    // tf-msgs / tf-m-* classes: phone.css shows each message as a card
+    echo "<table width=\"760\" border=1 bordercolor=\"".$cfg["table_admin_border"]."\" cellpadding=\"2\" cellspacing=\"0\" bgcolor=\"".$cfg["table_data_bg"]."\" class=\"tf-msgs\"><tr class=\"tf-msgs-head\">";
     echo "<td bgcolor=\"".$cfg["table_header_bg"]."\" width=\"20%\"><div align=center class=\"title\">"._FROM."</div></td>";
     echo "<td bgcolor=\"".$cfg["table_header_bg"]."\"><div align=center class=\"title\">"._MESSAGE."</div></td>";
     echo "<td bgcolor=\"".$cfg["table_header_bg"]."\" width=\"20%\"><div align=center class=\"title\">"._DATE."</div></td>";
@@ -104,10 +105,10 @@ else
         }
         $link = $_SERVER['PHP_SELF']."?mid=".$mid;
 
-        echo "<tr><td>&nbsp;&nbsp;<a href=\"".$link."\"><img src=\"".$mail_image."\" width=14 height=11 title=\"\" border=0 align=\"absmiddle\"></a>&nbsp;&nbsp; <a href=\"".$link."\">".$from_user."</a></td>";
-        echo "<td><a href=\"".$link."\">".$display_message."</a></td>";
-        echo "<td align=\"center\"><a href=\"".$link."\">".date(_DATETIMEFORMAT, $time)."</a></td>";
-        echo "<td align=\"right\">";
+        echo "<tr class=\"tf-msg-row\"><td class=\"tf-m-from\">&nbsp;&nbsp;<a href=\"".$link."\"><img src=\"".$mail_image."\" width=14 height=11 title=\"\" border=0 align=\"absmiddle\"></a>&nbsp;&nbsp; <a href=\"".$link."\">".$from_user."</a></td>";
+        echo "<td class=\"tf-m-text\"><a href=\"".$link."\">".$display_message."</a></td>";
+        echo "<td align=\"center\" class=\"tf-m-date\"><a href=\"".$link."\">".date(_DATETIMEFORMAT, $time)."</a></td>";
+        echo "<td align=\"right\" class=\"tf-m-act\">";
 
         // Is this a force_read from an admin?
         if ($force_read == 1)

@@ -96,7 +96,7 @@ else
         <td>
         <font size=2 face=Arial>
         <?php echo _YOURMESSAGE ?>:<br>
-          <textarea cols="72" rows="10" name="message" wrap="hard" tabindex="1"><?php echo $message ?></textarea><br>
+          <textarea cols="72" rows="10" name="message" wrap="soft" tabindex="1"><?php echo $message ?></textarea><br>
         <input type="Checkbox" name="to_all" value=1><?php echo _SENDTOALLUSERS ?>
 <?php
     if (IsAdmin())

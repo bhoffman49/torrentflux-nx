@@ -85,9 +85,10 @@ if ($query != "")
 }
 
 // seeds/leechers cell and its sort key ("–" when the source doesn't report peers)
-function searchPeers($n)
+// ($class: tf-search-seeds / tf-search-leech, used by phone.css to label the numbers)
+function searchPeers($n, $class)
 {
-    return ($n === null) ? "<td class=\"tf-run-dim\" data-sort=\"-1\">&ndash;</td>" : "<td data-sort=\"".(int)$n."\">".(int)$n."</td>";
+    return ($n === null) ? "<td class=\"tf-run-dim ".$class."\" data-sort=\"-1\">&ndash;</td>" : "<td class=\"".$class."\" data-sort=\"".(int)$n."\">".(int)$n."</td>";
 }
 
 DisplayHead(_SEARCH);
@@ -141,7 +142,7 @@ DisplayHead(_SEARCH);
     <div class="tf-run-section">
         <div class="tf-run-card">
             <table class="tf-run-table tf-search-results" id="tf-search-results">
-            <tr><th data-type="text">Name</th><th data-type="num">Size</th><th data-type="num">Seeds</th><th data-type="num">Leechers</th><th data-type="text">Source</th><th></th></tr>
+            <tr class="tf-search-head"><th data-type="text">Name</th><th data-type="num">Size</th><th data-type="num">Seeds</th><th data-type="num">Leechers</th><th data-type="text">Source</th><th></th></tr>
 <?php
         foreach ($rows as $r)
         {
@@ -152,7 +153,7 @@ DisplayHead(_SEARCH);
             echo "<td class=\"tf-search-name\" data-sort=\"".$name."\">"
                 .($r['details'] != "" ? "<a href=\"".htmlentities($r['details'], ENT_QUOTES)."\" target=\"_blank\" rel=\"noopener noreferrer\">".$name."</a>" : $name)."</td>";
             echo "<td class=\"tf-search-size\" data-sort=\"".(float)$r['size']."\">".($r['size'] > 0 ? formatBytesToKBMGGB($r['size']) : "&ndash;")."</td>";
-            echo searchPeers($r['seeds']).searchPeers($r['leechers']);
+            echo searchPeers($r['seeds'], "tf-search-seeds").searchPeers($r['leechers'], "tf-search-leech");
             $sourceName = (isset($r['source']) && $r['source'] != "") ? $r['source'] : $engine->name;
             echo "<td class=\"tf-search-source\" data-sort=\"".htmlentities($sourceName, ENT_QUOTES)."\">".htmlentities($sourceName)."</td>";
             echo "<td class=\"tf-search-actions\"><input type=\"button\" class=\"tf-run-secondary\" value=\"Copy Magnet\" onclick=\"searchCopy(this)\">"

@@ -64,12 +64,13 @@ function displayActivity($min=0)
             $user_icon = ThemeImages()."user.gif";
         }
 
-        $output .= "<tr>";
-        $output .= "<td><a href=\"message.php?to_user=".$user_id."\"><img src=\"".$user_icon."\" width=17 height=14 title=\"".$user_id."\" border=0 align=\"bottom\">".$user_id."</a>&nbsp;&nbsp;</td>";
-        $output .= "<td><div align=center><div class=\"tiny\" align=\"left\">";
+        // tf-hist-* classes: phone.css shows each upload as a small card
+        $output .= "<tr class=\"tf-hist-row\">";
+        $output .= "<td class=\"tf-h-user\"><a href=\"message.php?to_user=".$user_id."\"><img src=\"".$user_icon."\" width=17 height=14 title=\"".$user_id."\" border=0 align=\"bottom\">".$user_id."</a>&nbsp;&nbsp;</td>";
+        $output .= "<td class=\"tf-h-file\"><div align=center><div class=\"tiny\" align=\"left\">";
         $output .= $file;
         $output .= "</div></td>";
-        $output .= "<td><div class=\"tiny\" align=\"center\">".date(_DATETIMEFORMAT, $time)."</div></td>";
+        $output .= "<td class=\"tf-h-time\"><div class=\"tiny\" align=\"center\">".date(_DATETIMEFORMAT, $time)."</div></td>";
         $output .= "</tr>";
 
         $inx++;
@@ -93,7 +94,7 @@ function displayActivity($min=0)
         $morelink .= "<font class=\"TinyWhite\">["._SHOWMORE."&gt;&gt;</font></a>";
     }
 
-    echo "<table width=\"760\" border=1 bordercolor=\"".$cfg["table_admin_border"]."\" cellpadding=\"2\" cellspacing=\"0\" bgcolor=\"".$cfg["table_data_bg"]."\">";
+    echo "<table width=\"760\" border=1 bordercolor=\"".$cfg["table_admin_border"]."\" cellpadding=\"2\" cellspacing=\"0\" bgcolor=\"".$cfg["table_data_bg"]."\" class=\"tf-hist\">";
     echo "<tr><td colspan=6 bgcolor=\"".$cfg["table_header_bg"]."\" background=\"themes/".$cfg["theme"]."/images/bar.gif\">";
     echo "<table width=\"100%\" cellpadding=0 cellspacing=0 border=0><tr><td>";
     echo "<img src=\"".ThemeImages()."properties.png\" width=18 height=13 border=0>&nbsp;&nbsp;<strong><font class=\"title\">"._UPLOADACTIVITY." (".$cfg["days_to_keep"]." "._DAYS.")</font></strong>";
@@ -108,7 +109,7 @@ function displayActivity($min=0)
         echo "</td><td align=\"right\"></td></tr></table>";
 
     echo "</td></tr>";
-    echo "<tr>";
+    echo "<tr class=\"tf-hist-head\">";
     echo "<td bgcolor=\"".$cfg["table_header_bg"]."\"><div align=center class=\"title\">"._USER."</div></td>";
     echo "<td bgcolor=\"".$cfg["table_header_bg"]."\"><div align=center class=\"title\">"._FILE."</div></td>";
     echo "<td bgcolor=\"".$cfg["table_header_bg"]."\" width=\"15%\"><div align=center class=\"title\">"._TIMESTAMP."</div></td>";

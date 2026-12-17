@@ -1,0 +1,255 @@
+/* TorrentFlux NX - phone layout (shared by every theme)
+ *
+ * Loaded after the theme's style.css by tfPhoneHead() (and inline in login.php/db.php).
+ * Layout only: colours, fonts and icons stay the theme's own.
+ * Everything is inside the media query, so desktop pages are untouched.
+ */
+
+/* the Menu button only exists on phones */
+.tf-menu-toggle, .tf-menu-btn { display: none; }
+
+@media (max-width: 700px) {
+
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body { margin: 4px !important; }
+
+    /* page frame: full width, no fixed widths */
+    table.tf-page, table.tf-main { width: 100% !important; max-width: 100% !important; }
+    input[type=text], input[type=password], input[type=file], select, textarea {
+        max-width: 100%; box-sizing: border-box; font-size: 16px; /* 16px stops iOS zooming in */
+    }
+    input[type=submit], input[type=button], button { min-height: 36px; padding: 4px 12px; }
+
+    /* ---- title bar + Menu button ---- */
+    table.tf-titlebar, table.tf-titlebar > tbody, table.tf-titlebar > tbody > tr { display: block; width: auto !important; }
+    table.tf-titlebar td.tf-titlecell { display: inline-block; vertical-align: middle; }
+    table.tf-titlebar td.tf-navcell { display: inline; text-align: right; }
+    .tf-menu-btn {
+        display: inline-block; float: right; cursor: pointer; user-select: none;
+        padding: 6px 12px; border: 1px solid currentColor; border-radius: 4px; line-height: 1.2;
+    }
+    .tf-menu { display: none; clear: both; }
+    .tf-menu-toggle:checked ~ .tf-menu { display: flex; flex-direction: column; padding-top: 6px; }
+    .tf-menu a.tf-nav {
+        display: block; margin: 0 !important; padding: 11px 8px !important; text-align: left;
+        border-top: 1px solid rgba(127,127,127,.3);
+    }
+
+    /* ---- upload box and side panel stack ---- */
+    tr.tf-toprow { display: flex; flex-direction: column; }
+    tr.tf-toprow > td.tf-upload, tr.tf-toprow > td.tf-side { display: block; width: auto !important; }
+    td.tf-upload input[type=text], td.tf-upload input[type=file] { width: 100%; margin-bottom: 4px; }
+    td.tf-side > table > tbody > tr { display: flex; flex-wrap: wrap; gap: 0 24px; }
+    td.tf-side > table > tbody > tr > td { display: block; }
+
+    /* quick links (RSS | Drive Space | ...): wrapping, finger-size */
+    /* font-size 0 hides the " | " separators between the links */
+    /* (flex, not grid: the separator text would take grid cells; here it has zero width) */
+    td.tf-quicklinks font { display: flex; flex-wrap: wrap; font-size: 0; }
+    td.tf-quicklinks a { flex: 0 0 50%; box-sizing: border-box; padding: 7px 4px; font-size: 13px; text-align: left; white-space: nowrap; }
+
+    /* ---- torrent list as cards ---- */
+    table.tf-list, table.tf-list > tbody { display: block; width: 100% !important; border: 0 !important; }
+    table.tf-list tr.tf-list-head { display: block; }
+    table.tf-list tr.tf-list-head > td { display: none; }
+    table.tf-list tr.tf-list-head > td.tf-c-name { display: block; padding: 6px 8px; }
+
+    /* card: name / status + bar / size, owner, time left ... buttons */
+    table.tf-list tr.tf-row {
+        display: grid;
+        grid-template-columns: auto auto 1fr auto;
+        grid-template-areas:
+            "name   name   name   name"
+            "status status status status"
+            "size   user   eta    act";
+        align-items: center;
+        gap: 4px 8px;
+        margin: 6px 0; padding: 8px 10px;
+        border: 1px solid rgba(127,127,127,.45); border-radius: 6px;
+    }
+    table.tf-list tr.tf-row > td { display: block; border: 0 !important; padding: 0 !important; background-image: none; }
+    td.tf-c-name   { grid-area: name; font-size: 14px !important; line-height: 1.3; overflow-wrap: anywhere; }
+    td.tf-c-status { grid-area: status; }
+    td.tf-c-status > div { text-align: left !important; }
+    td.tf-c-status font, td.tf-c-status a { font-size: 13px !important; }
+    td.tf-c-size { grid-area: size; text-align: left !important; }
+    td.tf-c-user { grid-area: user; }
+    td.tf-c-eta  { grid-area: eta; }
+    td.tf-c-eta > div { text-align: left !important; }
+    td.tf-c-size font, td.tf-c-user font, td.tf-c-eta div { font-size: 12px !important; }
+    td.tf-c-act  { grid-area: act; }
+    td.tf-c-act > div { display: flex; gap: 6px; justify-content: flex-end; }
+    /* finger-size action buttons */
+    td.tf-c-act a, td.tf-c-act > div > img {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-width: 40px; min-height: 40px;
+        border: 1px solid rgba(127,127,127,.35); border-radius: 6px; box-sizing: border-box;
+    }
+    td.tf-c-act img { width: 20px !important; height: auto !important; }
+    td.tf-c-act > div > img { opacity: .45; padding: 9px; }
+
+    /* progress bar: full card width */
+    table.tf-bar { width: 100% !important; margin-top: 3px; }
+    table.tf-bar img { width: 100% !important; }
+
+    /* ---- page frame of the other pages (DisplayHead/DisplayFoot) ---- */
+    /* fixed layout: the screen sets the width, content can't stretch it */
+    table.tf-frame, table.tf-frame-box, table.tf-frame-body { width: 100% !important; table-layout: fixed; }
+    table.tf-frame-body > tbody > tr > td { padding: 2px !important; }
+    .tf-up { max-width: 100%; box-sizing: border-box; }
+    .tf-up-row { flex-wrap: wrap; }
+
+    /* ---- Directory list: rows become cards ---- */
+    table.tf-dir, table.tf-dir > tbody { display: block; width: 100% !important; }
+    table.tf-dir > tbody > form { display: contents; }
+    table.tf-dir tr.tf-dir-top { display: flex; align-items: center; gap: 8px; padding: 4px 2px 8px; }
+    table.tf-dir tr.tf-dir-top > td { display: block; padding: 0 !important; }
+    table.tf-dir td.tf-d-up { flex: 1 1 auto; }
+    table.tf-dir td.tf-d-multi { white-space: nowrap; font-size: 12px; }
+    table.tf-dir td.tf-d-up a { display: inline-block; padding: 8px 0; }
+    table.tf-dir tr.tf-dir-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "name name"
+            "size act"
+            "date act";
+        align-items: center;
+        gap: 2px 10px;
+        margin: 6px 0; padding: 8px 10px;
+        border: 1px solid rgba(127,127,127,.45); border-radius: 6px;
+    }
+    table.tf-dir tr.tf-dir-folder > td.tf-d-size, table.tf-dir tr.tf-dir-folder > td.tf-d-date { display: none !important; }
+    table.tf-dir tr.tf-dir-row > td { display: block; padding: 0 !important; text-align: left !important; }
+    td.tf-d-name { grid-area: name; font-size: 14px; line-height: 1.3; overflow-wrap: anywhere; }
+    td.tf-d-name a { padding: 4px 0; }
+    td.tf-d-name img { margin-right: 6px; vertical-align: middle; }
+    td.tf-d-size { grid-area: size; font-size: 12px; white-space: nowrap; }
+    td.tf-d-date { grid-area: date; font-size: 12px; opacity: .8; }
+    td.tf-d-size, td.tf-d-date { align-self: center; }
+    td.tf-d-size { align-self: end; }
+    td.tf-d-date { align-self: start; }
+    /* action buttons: finger size; the checkbox gets a big box too */
+    table.tf-dir td.tf-d-act { grid-area: act; display: flex !important; gap: 6px; justify-content: flex-end; align-items: center; }
+    table.tf-dir td.tf-d-act a {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-width: 40px; min-height: 40px; box-sizing: border-box;
+        border: 1px solid rgba(127,127,127,.35); border-radius: 6px;
+    }
+    table.tf-dir td.tf-d-act a img { width: 20px !important; height: 20px !important; }
+    table.tf-dir td.tf-d-act input[type=checkbox] { width: 22px; height: 22px; margin: 0 0 0 4px; }
+
+    /* ---- old fixed-width page tables (760/740 px) fit the screen ---- */
+    table[width="760"], table[width="740"] { width: 100% !important; }
+    textarea { width: 100% !important; }
+
+    /* ---- Profile: the two halves stack ---- */
+    table.tf-split, table.tf-split > tbody, table.tf-split > tbody > tr { display: block; width: 100% !important; }
+    table.tf-split > tbody > tr > td { display: block; width: auto !important; }
+    table.tf-split > tbody > tr > td + td { border-top: 1px solid rgba(127,127,127,.35); }
+
+    /* Cookie Management (profile.php?op=showCookies): label, box and example stack */
+    table.tf-cookie { width: 100% !important; }
+    table.tf-cookie > tbody > tr > td { display: block; width: auto !important; text-align: left !important; }
+    table.tf-cookie input[type=text] { width: 100%; }
+    table.tf-cookie td { overflow-wrap: anywhere; }
+
+    /* ---- History: user + time on one line, file below ---- */
+    table.tf-hist, table.tf-hist > tbody { display: block; }
+    table.tf-hist tr.tf-hist-head { display: none; }
+    table.tf-hist tr.tf-hist-row {
+        display: grid; grid-template-columns: 1fr auto;
+        grid-template-areas: "user time" "file file";
+        gap: 2px 8px; padding: 6px 8px; border-top: 1px solid rgba(127,127,127,.35);
+    }
+    table.tf-hist tr.tf-hist-row > td { display: block; border: 0 !important; padding: 0 !important; }
+    td.tf-h-user { grid-area: user; }
+    td.tf-h-time { grid-area: time; }
+    td.tf-h-time div { text-align: right !important; }
+    td.tf-h-file { grid-area: file; overflow-wrap: anywhere; }
+    td.tf-h-file div { font-size: 13px !important; }
+
+    /* ---- Messages list: cards ---- */
+    table.tf-msgs, table.tf-msgs > tbody { display: block; }
+    table.tf-msgs tr.tf-msgs-head { display: none; }
+    table.tf-msgs tr.tf-msg-row {
+        display: grid; grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas: "from act" "text act" "date act";
+        gap: 2px 8px; align-items: center; padding: 8px; border-top: 1px solid rgba(127,127,127,.35);
+    }
+    table.tf-msgs tr.tf-msg-row > td { display: block; border: 0 !important; padding: 0 !important; text-align: left !important; }
+    td.tf-m-from { grid-area: from; font-weight: bold; }
+    td.tf-m-text { grid-area: text; overflow-wrap: anywhere; }
+    td.tf-m-date { grid-area: date; font-size: 12px; }
+    td.tf-m-act  { grid-area: act; display: flex !important; gap: 6px; }
+    td.tf-m-act a, td.tf-m-act > img {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-width: 40px; min-height: 40px; box-sizing: border-box;
+        border: 1px solid rgba(127,127,127,.35); border-radius: 6px;
+    }
+    td.tf-m-act > img { padding: 11px; opacity: .45; }
+
+    /* ---- Search results: cards; the column headings become "sort by" buttons ---- */
+    table.tf-search-results, table.tf-search-results > tbody { display: block; width: 100% !important; }
+    table.tf-search-results tr.tf-search-head {
+        display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 4px 0 8px;
+    }
+    table.tf-search-results tr.tf-search-head::before { content: "Sort:"; font-size: 12px; opacity: .7; }
+    table.tf-search-results tr.tf-search-head > th {
+        display: block; padding: 6px 10px !important; font-size: 12px;
+        border: 1px solid rgba(127,127,127,.45); border-radius: 14px;
+    }
+    table.tf-search-results tr.tf-search-head > th:empty { display: none; }
+    table.tf-search-results tr[data-engine] {
+        display: grid;
+        grid-template-columns: auto auto auto minmax(0, 1fr);
+        grid-template-areas:
+            "name   name   name   name"
+            "size   seeds  leech  source"
+            "act    act    act    act";
+        gap: 4px 10px; align-items: center;
+        margin: 6px 0; padding: 8px 10px;
+        border: 1px solid rgba(127,127,127,.45); border-radius: 6px;
+    }
+    table.tf-search-results tr[data-engine] > td { display: block; border: 0 !important; padding: 0 !important; text-align: left !important; }
+    td.tf-search-name   { grid-area: name; font-size: 14px; line-height: 1.3; overflow-wrap: anywhere; }
+    td.tf-search-size   { grid-area: size; font-size: 12px; white-space: nowrap; }
+    td.tf-search-seeds  { grid-area: seeds; font-size: 12px; white-space: nowrap; }
+    td.tf-search-leech  { grid-area: leech; font-size: 12px; white-space: nowrap; }
+    td.tf-search-seeds::before { content: "S "; opacity: .6; }
+    td.tf-search-leech::before { content: "L "; opacity: .6; }
+    td.tf-search-source { grid-area: source; font-size: 12px; opacity: .8; overflow-wrap: anywhere; }
+    td.tf-search-actions { grid-area: act; display: flex !important; gap: 8px; }
+    td.tf-search-actions input { flex: 1 1 0; min-height: 40px; }
+
+    /* ---- Admin ---- */
+    /* menu: the links wrap into a grid; font-size 0 hides the " | " separators */
+    table.tf-adminmenu, table.tf-adminmenu > tbody, table.tf-adminmenu > tbody > tr, table.tf-adminmenu > tbody > tr > td { display: block; width: auto !important; }
+    table.tf-adminmenu div { display: flex; flex-wrap: wrap; font-size: 0; }
+    table.tf-adminmenu a { flex: 0 0 33.33%; box-sizing: border-box; padding: 8px 4px; text-align: center; font-size: 13px; }
+    /* wide data tables (users, activity log, queue lists): scroll sideways in their own box */
+    table.tf-scroll { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; width: 100% !important; }
+    table.tf-scroll > tbody { display: table; width: 100%; min-width: 640px; }   /* readable columns; swipe sideways */
+    /* settings forms: the 350px label cell goes above its input */
+    tr:has(> td[width="350"]) { display: block; }
+    tr:has(> td[width="350"]) > td { display: block; width: auto !important; }
+    tr:has(> td[width="350"]) input[type=text], tr:has(> td[width="350"]) input[type=password] { width: 100%; }
+    tr:has(> td[width="350"]) > td, tr:has(> td[width="350"]) > td * { white-space: normal !important; overflow-wrap: anywhere; }
+    tr:has(> td[width="350"]) textarea { box-sizing: border-box; }
+    /* RSS feeds: the add box and long feed URLs fit the screen */
+    table.tf-rss { width: 100% !important; table-layout: fixed; }
+    table.tf-rss td { overflow-wrap: anywhere; }
+    table.tf-rss input[type=text] { width: 100%; box-sizing: border-box; margin: 4px 0; }
+
+    /* ---- Drive Space / All: raw df and w output in a fixed 740x500 box (inline style) ----
+       fit the box to the screen; it already scrolls, so wide lines swipe sideways inside it */
+    #BodyLayer { width: auto !important; height: auto !important; max-height: 70vh; overflow: auto !important; box-sizing: border-box; }
+    #BodyLayer pre { font-size: 12px; }
+
+    /* ---- under the list ---- */
+    table.tf-list tr.tf-list-foot, table.tf-list tr.tf-list-foot > td { display: block; }
+    table.tf-legend { display: none; }      /* the cards' buttons are self-explanatory */
+    table.tf-stats, table.tf-stats > tbody, table.tf-stats > tbody > tr { display: block; width: 100% !important; }
+    table.tf-stats > tbody > tr > td { display: block; width: auto !important; text-align: left !important; }
+    table.tf-stats > tbody > tr > td div { text-align: left !important; }
+}

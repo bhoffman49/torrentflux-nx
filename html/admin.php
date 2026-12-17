@@ -309,7 +309,7 @@ function backupDatabase()
 function displayMenu()
 {
     global $cfg;
-    echo "<table width=\"760\" border=1 bordercolor=\"".$cfg["table_admin_border"]."\" cellpadding=\"2\" cellspacing=\"0\">";
+    echo "<table width=\"760\" border=1 bordercolor=\"".$cfg["table_admin_border"]."\" cellpadding=\"2\" cellspacing=\"0\" class=\"tf-adminmenu\">";
     echo "<tr><td colspan=6 bgcolor=\"".$cfg["table_header_bg"]."\" background=\"themes/".$cfg["theme"]."/images/bar.gif\"><div align=\"center\">";
     echo "<a href=\"admin.php\"><font class=\"adminlink\">"._ADMIN_MENU."</font></a> | ";
     echo "<a href=\"admin.php?op=configSettings\"><font class=\"adminlink\">"._SETTINGS_MENU."</font></a> | ";
@@ -482,7 +482,7 @@ function displayActivity($min=0, $user="", $srchFile="", $srchAction="")
 
 
 <?php
-    echo "<table width=\"760\" border=1 bordercolor=\"".$cfg["table_admin_border"]."\" cellpadding=\"2\" cellspacing=\"0\" bgcolor=\"".$cfg["table_data_bg"]."\">";
+    echo "<table width=\"760\" border=1 bordercolor=\"".$cfg["table_admin_border"]."\" cellpadding=\"2\" cellspacing=\"0\" bgcolor=\"".$cfg["table_data_bg"]."\" class=\"tf-scroll\">";
     echo "<tr><td colspan=6 bgcolor=\"".$cfg["table_header_bg"]."\" background=\"themes/".$cfg["theme"]."/images/bar.gif\">";
     echo "<table width=\"100%\" cellpadding=0 cellspacing=0 border=0><tr><td>";
     echo "<img src=\"".ThemeImages()."properties.png\" width=18 height=13 border=0>&nbsp;&nbsp;<font class=\"title\">"._ACTIVITYLOG." ".$cfg["days_to_keep"]." "._DAYS." (".$userdisplay.")</font>";
@@ -529,7 +529,7 @@ function displayUserSection()
 {
     global $cfg, $db;
 
-    echo "<table width=\"760\" border=1 bordercolor=\"".$cfg["table_admin_border"]."\" cellpadding=\"2\" cellspacing=\"0\" bgcolor=\"".$cfg["table_data_bg"]."\">";
+    echo "<table width=\"760\" border=1 bordercolor=\"".$cfg["table_admin_border"]."\" cellpadding=\"2\" cellspacing=\"0\" bgcolor=\"".$cfg["table_data_bg"]."\" class=\"tf-scroll\">";
     echo "<tr><td colspan=6 bgcolor=\"".$cfg["table_header_bg"]."\" background=\"themes/".$cfg["theme"]."/images/bar.gif\"><img src=\"".ThemeImages()."user_group.gif\" width=17 height=14 border=0>&nbsp;&nbsp;<font class=\"title\">"._USERDETAILS."</font></div></td></tr>";
     echo "<tr>";
     echo "<td bgcolor=\"".$cfg["table_header_bg"]."\" width=\"15%\"><div align=center class=\"title\">"._USER."</div></td>";
@@ -697,7 +697,7 @@ function editUser($user_id)
     echo "</td></tr><tr><td align=\"center\">";
 ?>
 
-    <table width="100%" border="0" cellpadding="3" cellspacing="0">
+    <table width="100%" border="0" cellpadding="3" cellspacing="0" class="tf-split">
     <tr>
         <td width="50%" bgcolor="<?php echo $cfg["table_data_bg"]?>" valign="top">
 
@@ -1072,7 +1072,7 @@ function editRSS()
     // Admin Menu
     displayMenu();
     echo "<div align=\"center\">";
-    echo "<table border=1 bordercolor=\"".$cfg["table_admin_border"]."\" cellpadding=\"2\" cellspacing=\"0\" bgcolor=\"".$cfg["table_data_bg"]."\">";
+    echo "<table border=1 bordercolor=\"".$cfg["table_admin_border"]."\" cellpadding=\"2\" cellspacing=\"0\" bgcolor=\"".$cfg["table_data_bg"]."\" class=\"tf-rss\">";
     echo "<tr><td bgcolor=\"".$cfg["table_header_bg"]."\" background=\"themes/".$cfg["theme"]."/images/bar.gif\">";
     echo "<img src=\"".ThemeImages()."properties.png\" width=18 height=13 border=0>&nbsp;&nbsp;<font class=\"title\">RSS Feeds</font>";
     echo "</td></tr><tr><td align=\"center\">";
@@ -1945,7 +1945,7 @@ function queueSettings()
         $output = "";
 
         echo "\n";
-        echo "<table width=\"760\" border=1 bordercolor=\"".$cfg["table_admin_border"]."\" cellpadding=\"2\" cellspacing=\"0\" bgcolor=\"".$cfg["table_data_bg"]."\">";
+        echo "<table width=\"760\" border=1 bordercolor=\"".$cfg["table_admin_border"]."\" cellpadding=\"2\" cellspacing=\"0\" bgcolor=\"".$cfg["table_data_bg"]."\" class=\"tf-scroll\">";
         echo "<tr><td colspan=6 bgcolor=\"".$cfg["table_header_bg"]."\" background=\"themes/".$cfg["theme"]."/images/bar.gif\">";
         echo "<table width=\"100%\" cellpadding=0 cellspacing=0 border=0><tr>";
         echo "<td><img src=\"".ThemeImages()."properties.png\" width=18 height=13 border=0>&nbsp;&nbsp;<font class=\"title\"> Queued Items </font></td>";
@@ -2004,7 +2004,7 @@ function queueSettings()
         $output = "";
 
         echo "\n";
-        echo "<table width=\"760\" border=1 bordercolor=\"".$cfg["table_admin_border"]."\" cellpadding=\"2\" cellspacing=\"0\" bgcolor=\"".$cfg["table_data_bg"]."\">";
+        echo "<table width=\"760\" border=1 bordercolor=\"".$cfg["table_admin_border"]."\" cellpadding=\"2\" cellspacing=\"0\" bgcolor=\"".$cfg["table_data_bg"]."\" class=\"tf-scroll\">";
         echo "<tr><td colspan=6 bgcolor=\"".$cfg["table_header_bg"]."\" background=\"themes/".$cfg["theme"]."/images/bar.gif\">";
         echo "<table width=\"100%\" cellpadding=0 cellspacing=0 border=0><tr>";
         echo "<td><img src=\"".ThemeImages()."properties.png\" width=18 height=13 border=0>&nbsp;&nbsp;<font class=\"title\"> Running Items </font></td>";
@@ -2223,7 +2223,7 @@ function displayClearHistory()
     global $cfg;
 ?>
     <br>
-    <table width="760" border=1 bordercolor="<?php echo $cfg["table_admin_border"] ?>" cellpadding="2" cellspacing="0" bgcolor="<?php echo $cfg["table_data_bg"] ?>">
+    <table width="760" border=1 bordercolor="<?php echo $cfg["table_admin_border"] ?>" cellpadding="2" cellspacing="0" bgcolor="<?php echo $cfg["table_data_bg"] ?>" class="tf-scroll">
     <tr><td bgcolor="<?php echo $cfg["table_header_bg"] ?>" background="themes/<?php echo $cfg["theme"] ?>/images/bar.gif">
         <font class="title">Clear History</font>
     </td></tr>

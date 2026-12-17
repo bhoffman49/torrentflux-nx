@@ -34,6 +34,8 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 <head>
         <title><?php echo $cfg["pagetitle"] ?></title>
         <link rel="StyleSheet" href="themes/<?php echo $errTheme ?>/style.css" type="text/css" />
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="StyleSheet" href="phone.css?v=<?php echo @filemtime("phone.css") ?>" type="text/css" />
     <meta http-equiv="pragma" content="no-cache" />
     <meta content="charset=iso-8859-1" />
 

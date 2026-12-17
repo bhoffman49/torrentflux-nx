@@ -75,7 +75,7 @@ function showIndex()
 
 ?>
 
-    <table width="100%" border="0" cellpadding="3" cellspacing="0">
+    <table width="100%" border="0" cellpadding="3" cellspacing="0" class="tf-split">
     <tr>
         <td width="50%" bgcolor="<?php echo $cfg["table_data_bg"] ?>" valign="top">
 
@@ -316,7 +316,7 @@ function ShowCookies()
 <div align="center">
     <form action="?op=<?php echo ( !empty( $cid ) ) ? "modCookie" : "addCookie"; ?>"" method="post">
     <input type="hidden" name="cid" value="<?php echo $cid;?>" />
-    <table border="1" bordercolor="<?php echo $cfg["table_admin_border"];?>" cellpadding="2" cellspacing="0" bgcolor="<?php echo $cfg["table_data_bg"];?>">
+    <table border="1" bordercolor="<?php echo $cfg["table_admin_border"];?>" cellpadding="2" cellspacing="0" bgcolor="<?php echo $cfg["table_data_bg"];?>" class="tf-cookie">
         <tr>
             <td colspan="3" bgcolor="<?php echo $cfg["table_header_bg"];?>" background="themes/<? echo $cfg["theme"] ?>/images/bar.gif">
                 <img src="<?php echo ThemeImages() ?>properties.png" width=18 height=13 border=0 align="absbottom">&nbsp;<font class="title">Cookie Management</font>

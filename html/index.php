@@ -698,6 +698,7 @@ $drivespace = getDriveSpace($cfg["path"]);
     <LINK REL="StyleSheet" HREF="themes/<?php echo $cfg["theme"] ?>/style.css?v=<?php echo @filemtime("themes/".$cfg["theme"]."/style.css") ?>" TYPE="text/css">
     <META HTTP-EQUIV="Pragma" CONTENT="no-cache" charset="<?php echo _CHARSET ?>">
 <?php
+    tfPhoneHead();
     if(!isset($_SESSION['prefresh']) || ($_SESSION['prefresh'] == true))
     {
         // live.js updates the torrent list in place; browsers without JavaScript fall back to a full refresh
@@ -748,17 +749,17 @@ if ($messages != "")
 <?php
 }
 ?>
-<table border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width:1100px" align="center">
+<table border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width:1100px" align="center" class="tf-page">
 <tr>
     <td>
-<table border="1" bordercolor="<?php echo $cfg["table_border_dk"] ?>" cellpadding="4" cellspacing="0" width="100%">
+<table border="1" bordercolor="<?php echo $cfg["table_border_dk"] ?>" cellpadding="4" cellspacing="0" width="100%" class="tf-main">
 <tr>
     <td colspan="2" background="themes/<?php echo $cfg["theme"] ?>/images/bar.gif">
     <?php DisplayTitleBar($cfg["pagetitle"]); ?>
     </td>
 </tr>
-<tr>
-    <td bgcolor="<?php echo $cfg["table_header_bg"] ?>">
+<tr class="tf-toprow">
+    <td bgcolor="<?php echo $cfg["table_header_bg"] ?>" class="tf-upload">
     <table width="100%" cellpadding="3" cellspacing="0" border="0">
     <tr>
         <form name="form_file" action="index.php" method="post" enctype="multipart/form-data">
@@ -782,7 +783,7 @@ if ($messages != "")
     </table>
 
     </td>
-    <td bgcolor="<?php echo $cfg["table_data_bg"] ?>" width="310" valign="top">
+    <td bgcolor="<?php echo $cfg["table_data_bg"] ?>" width="310" valign="top" class="tf-side">
         <table width="100%" cellpadding="1" border="0">
         <tr>
         <td valign="top">
@@ -852,7 +853,7 @@ if ($messages != "")
     </td>
 </tr>
 <tr>
-    <td bgcolor="<?php echo $cfg["table_data_bg"] ?>" colspan="2">
+    <td bgcolor="<?php echo $cfg["table_data_bg"] ?>" colspan="2" class="tf-quicklinks">
     <div align="center">
     <font face="Arial" size="2">
     <a href="readrss.php">
@@ -880,7 +881,7 @@ if ($messages != "")
 <?php
     getDirList($cfg["torrent_file_path"]);
 ?>
-<tr><td bgcolor="<?php echo $cfg["table_header_bg"] ?>" colspan="6">
+<tr class="tf-list-foot"><td bgcolor="<?php echo $cfg["table_header_bg"] ?>" colspan="6">
 
 <table width="100%" border="0" cellpadding="0" cellspacing="0">
 <tr>
@@ -888,7 +889,7 @@ if ($messages != "")
 
     <div align="center">
 
-    <table>
+    <table class="tf-legend">
     <tr>
         <td><img src="<?php echo ThemeImages() ?>make.png" width="24" height="24" title="<?php echo _TORRENTDETAILS ?>"></td>
         <td class="tiny"><?php echo _TORRENTDETAILS ?>&nbsp;&nbsp;&nbsp;</td>
@@ -922,7 +923,7 @@ if ($messages != "")
     </table>
 
 
-    <table width="100%" cellpadding="5">
+    <table width="100%" cellpadding="5" class="tf-stats">
     <tr>
         <td width="33%">
             <div class="tiny">
