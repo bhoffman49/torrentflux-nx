@@ -61,7 +61,6 @@ Haiku icons (html/themes/tabby/images/) - the tabby theme's icons
   docs/theme-tools/tabby/build-haiku-icons.sh. The status balls are drawn by
   that script. The Haiku logo and leaf (trademarks of Haiku, Inc.) are not used.
 
-Fonts (not bundled) - the clay, mint, network, walnut and workshop themes load
-  Barlow, Barlow Condensed, Inter, Manrope, Newsreader, Outfit and Roboto from
-  Google Fonts at page view. All are under the SIL Open Font License 1.1 (Roboto:
-  Apache License 2.0).
+Fonts (not bundled) - the battery, clay, network, walnut and workshop themes load
+  Barlow, Barlow Condensed, Inter, Manrope, Newsreader, Outfit and Source Sans 3
+  from Google Fonts at page view. All are under the SIL Open Font License 1.1.

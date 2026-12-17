@@ -8,8 +8,8 @@ Seven themes ship with this build:
 
 | Theme | Look | Icon style |
 |---|---|---|
+| `battery` | neutral charcoal, one teal accent (dark admin-dashboard look) | outlined, teal |
 | `clay` | warm charcoal, terracotta, serif headings | outlined, AI glyphs |
-| `mint` | dark slate, bright blue | rounded |
 | `network` | light grey console, white tables, teal | outlined, network glyphs |
 | `sage` | mid-2000s sage greens, Verdana | rounded, muted |
 | `tabby` | late-1990s desktop: blue desktop, grey bevelled windows, yellow title tabs | Haiku icons (MIT), 3D |

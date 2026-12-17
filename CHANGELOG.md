@@ -7,6 +7,23 @@ TorrentFlux NX is a modern rebuild of **TorrentFlux 2.4** (2008, by Qrome and co
 It is not related to the TorrentFlux-b4rt or TorrentFlux-NG forks.
 The original 2.x history is kept in [CHANGELOG-2.4.txt](CHANGELOG-2.4.txt).
 
+## [Unreleased]
+
+### Added
+- **Phone layout.** Every page fits a phone screen. One shared stylesheet (`phone.css`) turns the torrent list,
+  Directory, History, Messages and Search results into cards, folds the top menu behind a Menu button and stacks
+  the two-column pages. Wide admin tables swipe sideways. Desktop is unchanged, and every theme keeps its colours.
+- **battery theme**: neutral charcoal with one teal accent, title-case headings in Source Sans 3, teal line icons.
+  It is built from walnut by `docs/theme-tools/battery/build-from-walnut.py`.
+
+### Removed
+- The **mint** theme (replaced by battery). A user who still had mint selected gets the default theme.
+
+### Fixed
+- Torrents whose names contain `..` (for example `9.7.0..x64.torrent`) could not be deleted, started or opened in
+  Details.
+- The message compose box no longer puts line breaks into a message where the box happened to wrap.
+
 ## [1.1.1] — 2026-11-06
 
 ### Fixed

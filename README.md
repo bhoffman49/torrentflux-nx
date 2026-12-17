@@ -27,7 +27,7 @@ TorrentFlux 2.4 for PHP 8, SQLite and Transmission.
   delete, and **upload files** in chunks with a progress bar.
 - **Multi-user**: each user has their own folder; admins manage users, settings, links, RSS feeds and the activity log.
 - **Server Stats** page (uptime, load, memory, disk, Transmission totals) and Admin > Backup of the database.
-- **Seven themes** (sage, mint, workshop, walnut, clay, network, tabby), picked per user, and easy to add your own ([docs/THEMES.md](docs/THEMES.md)).
+- **Seven themes** (sage, battery, workshop, walnut, clay, network, tabby), picked per user, and easy to add your own ([docs/THEMES.md](docs/THEMES.md)).
 - Works on phones and tablets.
 
 See [CHANGELOG.md](CHANGELOG.md) for everything that is new compared with TorrentFlux 2.4.
@@ -37,8 +37,8 @@ See [CHANGELOG.md](CHANGELOG.md) for everything that is new compared with Torren
 | sage (default) | clay | walnut |
 |---|---|---|
 | ![sage](docs/screenshots/sage-main.png) | ![clay](docs/screenshots/clay-main.png) | ![walnut](docs/screenshots/walnut-main.png) |
-| **workshop** | **network** | **mint** |
-| ![workshop](docs/screenshots/workshop-main.png) | ![network](docs/screenshots/network-main.png) | ![mint](docs/screenshots/mint-main.png) |
+| **workshop** | **network** | **battery** |
+| ![workshop](docs/screenshots/workshop-main.png) | ![network](docs/screenshots/network-main.png) | ![battery](docs/screenshots/battery-main.png) |
 
 New in 1.1.0: **tabby**, a late-1990s desktop look (blue desktop, grey bevelled windows, yellow title tabs) with
 the Haiku project's icons.

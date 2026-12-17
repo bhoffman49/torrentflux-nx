@@ -1,0 +1,35 @@
+/*--------------------------------------------------|
+| dTree 2.05 | www.destroydrop.com/javascript/tree/ |
+|---------------------------------------------------|
+| Copyright (c) 2002-2003 Geir Landrö               |
+|--------------------------------------------------*/
+/* battery theme colours (torrent details file tree) */
+
+.dtree {
+	font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+	font-size: 13px;
+	font-weight: 300;
+	color: #8e8e8e;
+	white-space: nowrap;
+}
+.dtree img {
+	border: 0px;
+	vertical-align: middle;
+}
+.dtree a {
+	color: #cfcfcf;
+	text-decoration: none;
+}
+.dtree a.node, .dtree a.nodeSel {
+	white-space: nowrap;
+	padding: 1px 2px 1px 2px;
+}
+.dtree a.node:hover, .dtree a.nodeSel:hover {
+	color: #3cc4c0;
+}
+.dtree a.nodeSel {
+	background-color: #3c3c3c;
+}
+.dtree .clip {
+	overflow: hidden;
+}
