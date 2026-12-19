@@ -6,8 +6,12 @@ ENV TZ=UTC
 
 # Transmission does the downloading; zip/tar/procps are used by the web pages.
 # (pdo_sqlite is already built into the official PHP image.)
-RUN apt-get update \
- && apt-get install -y --no-install-recommends transmission-daemon transmission-cli zip procps \
+# Transmission comes from Debian backports: the release itself only has a 4.1.0 beta.
+RUN . /etc/os-release \
+ && echo "deb http://deb.debian.org/debian ${VERSION_CODENAME}-backports main" > /etc/apt/sources.list.d/backports.list \
+ && apt-get update \
+ && apt-get install -y --no-install-recommends -t ${VERSION_CODENAME}-backports transmission-daemon transmission-cli \
+ && apt-get install -y --no-install-recommends zip procps \
  && rm -rf /var/lib/apt/lists/*
 
 COPY html /var/www/torrentflux/html

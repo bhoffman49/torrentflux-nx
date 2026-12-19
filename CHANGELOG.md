@@ -16,6 +16,11 @@ The original 2.x history is kept in [CHANGELOG-2.4.txt](CHANGELOG-2.4.txt).
 - **battery theme**: neutral charcoal with one teal accent, title-case headings, Inter Tight (Regular 400 body text), teal line icons.
   It is built from walnut by `docs/theme-tools/battery/build-from-walnut.py`.
 
+### Changed
+- The Docker image now installs **Transmission 4.1.5** from Debian backports instead of Debian 13's 4.1.0 beta,
+  which brings the 4.1.1-4.1.5 bug and security fixes. Native installs (`install.sh`) still use whatever the
+  distribution ships.
+
 ### Removed
 - The **mint** theme (replaced by battery). A user who still had mint selected gets the default theme.
 
