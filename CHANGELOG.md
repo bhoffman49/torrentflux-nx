@@ -44,6 +44,9 @@ These gaps date back to TorrentFlux 2.4. Each one needed a logged-in account.
   a copy during the click itself - Safari on iPhone most strictly. The copy is now handed to the browser while the
   lookup runs; if the browser still refuses, the link appears selected under the buttons to copy by hand.
 - battery: secondary buttons (Copy Magnet, Cancel, Close) have a teal outline instead of looking greyed out.
+- Docker: `docker compose up -d --build` no longer sends `data/` (your downloads) and `state/` into the image
+  build. A new `.dockerignore` keeps the build to `html/`, `sql/` and `docker/`, so an upgrade with gigabytes of
+  downloads no longer stalls.
 
 ## [1.1.1] — 2026-11-06
 

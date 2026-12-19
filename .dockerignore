@@ -1,0 +1,6 @@
+# The image only copies html/, sql/ and docker/ (see Dockerfile). Everything else stays out of
+# the build, above all data/ (your downloads) and state/ (the database), which can be gigabytes.
+*
+!html
+!sql
+!docker
