@@ -7,7 +7,7 @@ TorrentFlux NX is a modern rebuild of **TorrentFlux 2.4** (2008, by Qrome and co
 It is not related to the TorrentFlux-b4rt or TorrentFlux-NG forks.
 The original 2.x history is kept in [CHANGELOG-2.4.txt](CHANGELOG-2.4.txt).
 
-## [Unreleased]
+## [1.2.0] — 2026-12-19
 
 ### Added
 - **Phone layout.** Every page fits a phone screen. One shared stylesheet (`phone.css`) turns the torrent list,
