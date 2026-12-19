@@ -1251,9 +1251,47 @@ function DisplayTorrentFluxLink()
 {
     global $cfg;
 
+    $engine = tfEngineVersion();
     echo "<div align=\"right\">";
-    echo "<a href=\"".$cfg["project_url"]."\" target=\"_blank\" rel=\"noopener\"><font class=\"tinywhite\">TorrentFlux ".$cfg["version"]."</font></a><font class=\"tinywhite\"> &middot; based on TorrentFlux 2.4</font>&nbsp;&nbsp;";
-    echo "</div>";
+    echo "<a href=\"".$cfg["project_url"]."\" target=\"_blank\" rel=\"noopener\"><font class=\"tinywhite\">TorrentFlux ".$cfg["version"]."</font></a>";
+    if ($engine != "")
+    {
+        echo "<font class=\"tinywhite\"> &middot; Transmission ".htmlentities($engine, ENT_QUOTES)."</font>";
+    }
+    echo "&nbsp;&nbsp;</div>";
+}
+
+// ***************************************************************************
+// tfEngineVersion()
+// The Transmission version doing the downloading, for the footer: "4.1.5".
+// Asks the running daemon; when it is not running yet, the installed transmission-daemon.
+// Kept in the session for 10 minutes, so page views do not ask every time.
+function tfEngineVersion()
+{
+    if (isset($_SESSION["tf_engine"]) && $_SESSION["tf_engine"]["t"] > time() - 600)
+    {
+        return $_SESSION["tf_engine"]["v"];
+    }
+    include_once("torrentview.php");
+    $v = "";
+    $r = tfRpc("session-get", array("fields" => array("version")));
+    if (is_array($r) && isset($r["arguments"]["version"]))
+    {
+        $v = $r["arguments"]["version"];
+    }
+    else
+    {
+        $out = array();
+        @exec("transmission-daemon -V 2>&1", $out);
+        if (isset($out[0]) && preg_match('/^transmission-daemon\s+(.+)$/i', trim($out[0]), $m)) $v = $m[1];
+    }
+    // "4.1.5 (004527f8d1)" -> "4.1.5"; "4.1.0-beta.2 (ac5c9e082d)" -> "4.1.0-beta.2"
+    $v = preg_match('/^([0-9][0-9A-Za-z.+-]*)/', trim($v), $m) ? $m[1] : "";
+    if (session_status() == PHP_SESSION_ACTIVE)
+    {
+        $_SESSION["tf_engine"] = array("v" => $v, "t" => time());
+    }
+    return $v;
 }
 
 

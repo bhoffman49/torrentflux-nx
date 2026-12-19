@@ -20,6 +20,8 @@ The original 2.x history is kept in [CHANGELOG-2.4.txt](CHANGELOG-2.4.txt).
 - The Docker image now installs **Transmission 4.1.5** from Debian backports instead of Debian 13's 4.1.0 beta,
   which brings the 4.1.1-4.1.5 bug and security fixes. Native installs (`install.sh`) still use whatever the
   distribution ships.
+- The footer shows the Transmission version doing the downloading (for example "TorrentFlux NX 1.2.0 ·
+  Transmission 4.1.5") instead of "based on TorrentFlux 2.4". The 2.4 credit stays in the README and NOTICE.
 
 ### Removed
 - The **mint** theme (replaced by battery). A user who still had mint selected gets the default theme.
