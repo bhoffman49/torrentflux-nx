@@ -79,6 +79,19 @@ if(!empty($torrent))
 {
     include_once("AliasFile.php");
 
+    // Start / file choices: only a plain file name that exists in the torrent folder, and only for
+    // the torrent's owner or an admin (the list shows Run/Seed to them only; this enforces it).
+    $torrentName = html_entity_decode($torrent, ENT_QUOTES);
+    if (SecurityClean($torrentName) !== $torrentName
+        || strtolower(substr($torrentName, -8)) != ".torrent"
+        || !is_file($cfg["torrent_file_path"].$torrentName)
+        || (!IsAdmin() && !IsOwner($cfg["user"], getOwner($torrent))))
+    {
+        AuditAction($cfg["constants"]["error"], "Start refused: ".$torrentName);
+        header("location: index.php");
+        exit();
+    }
+
     $spo = getRequestVar('setPriorityOnly');
     // file choices from Torrent Details: only the torrent's owner or an admin
     $mayPrioritize = empty($spo) || IsAdmin() || IsOwner($cfg["user"], getOwner($torrent));
@@ -569,6 +582,34 @@ if(! $kill == '' && is_numeric($kill) )
 
     $kill_torrent = getRequestVar('kill_torrent');
     $alias_file = SecurityClean(getRequestVar('alias_file'));
+
+    // Only the torrent's owner or an admin may stop it, and "kill" only ever hits the process
+    // that is running this very torrent (it used to kill any process number it was given).
+    // The owner comes from the running process (its command line names it); with no process,
+    // from the torrent named in kill_torrent, which must belong to this .stat file.
+    $procOwner = "";
+    $pidMatches = false;
+    foreach (getRunningTorrents() as $value)
+    {
+        $rt = new RunningTorrent($value);
+        if ($rt->statFile == $alias_file)
+        {
+            $procOwner = $rt->torrentOwner;
+            if ((string)$rt->processId === (string)(int)$kill) $pidMatches = true;
+        }
+    }
+    $stopOwner = $procOwner;
+    if ($stopOwner == "" && getAliasName(basename(html_entity_decode($kill_torrent, ENT_QUOTES))).".stat" == $alias_file)
+    {
+        $stopOwner = getOwner($kill_torrent);
+    }
+    if (substr($alias_file, -5) != ".stat" || (!IsAdmin() && ($stopOwner == "" || !IsOwner($cfg["user"], $stopOwner))))
+    {
+        AuditAction($cfg["constants"]["error"], "Stop refused: ".$alias_file);
+        header("location: index.php");
+        exit();
+    }
+
     // We are going to write a '0' on the front of the stat file so that
     // the BT client will no to stop -- this will report stats when it dies
     $the_user = getOwner($kill_torrent);
@@ -612,10 +653,18 @@ if(! $kill == '' && is_numeric($kill) )
     if (!empty($return))
     {
         sleep(3);
-        passthru("kill ".$kill);
+        if ($pidMatches)
+        {
+            passthru("kill ".(int)$kill);
+        }
+        else
+        {
+            AuditAction($cfg["constants"]["error"], "Kill refused: process ".(int)$kill." is not running ".$alias_file);
+        }
         // try to remove the pid file
         @unlink($cfg["torrent_file_path"].$alias_file.".pid");
-        header("location: ".$return.".php?op=queueSettings");
+        // only the admin queue page sends "return" (no redirect to an address taken from the request)
+        header("location: admin.php?op=queueSettings");
         exit();
     }
     else
@@ -630,6 +679,16 @@ if(isset($_REQUEST["dQueue"]))
 {
     $alias_file = SecurityClean(getRequestVar('alias_file'));
     $QEntry = getRequestVar('QEntry');
+
+    // only the torrent's owner or an admin, and QEntry must be the torrent of this .stat file
+    if (substr($alias_file, -5) != ".stat"
+        || getAliasName(basename(html_entity_decode($QEntry, ENT_QUOTES))).".stat" != $alias_file
+        || (!IsAdmin() && !IsOwner($cfg["user"], getOwner($QEntry))))
+    {
+        AuditAction($cfg["constants"]["error"], "Unqueue refused: ".$alias_file);
+        header("location: index.php");
+        exit();
+    }
 
     // Is the Qinfo file still there?
     if (file_exists($cfg["torrent_file_path"]."queue/".$alias_file.".Qinfo"))

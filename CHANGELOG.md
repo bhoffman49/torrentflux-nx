@@ -19,6 +19,17 @@ The original 2.x history is kept in [CHANGELOG-2.4.txt](CHANGELOG-2.4.txt).
 ### Removed
 - The **mint** theme (replaced by battery). A user who still had mint selected gets the default theme.
 
+### Security
+These gaps date back to TorrentFlux 2.4. Each one needed a logged-in account.
+- **Start** now checks the torrent's owner on the server. Before, the Run/Seed buttons were only hidden from other
+  users, so anyone logged in could start another user's torrent by typing its address. The name must now be a plain
+  `.torrent` file that exists in the torrent folder. Before, `../` could point the client at a file outside it.
+- **Stop** is limited to the torrent's owner or an admin. The admin's force-stop only kills the process that is
+  running that torrent. Before, it ran `kill` on any process number it was given, so the web server or Transmission
+  could be stopped. Its return address is now fixed to the admin queue page.
+- **Remove from queue** is limited to the torrent's owner or an admin.
+- Refused attempts are written to the activity log.
+
 ### Fixed
 - Torrents whose names contain `..` (for example `9.7.0..x64.torrent`) could not be deleted, started or opened in
   Details.
